@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몰락 문파에 입문하다 강호 안내</title>
+<meta name="description" content="문도 구함. 밥은 줌. 무림대회까지 30일, 잡초 자란 청운장의 대문 앞에 선 손님을 위한 안내.">
+<meta property="og:title" content="몰락 문파에 입문하다">
+<meta property="og:description" content="문도 구함. 밥은 줌. 청운장 대문 앞에서 시작하는 무협 이야기.">
+<meta property="og:image" content="https://jooyo0n.github.io/cheongun/img/og.jpg">
+<meta name="claude:search" content="무협 스토리 '몰락 문파에 입문하다'의 공개 안내. 청운장 대문 앞에 선 손님이 대문의 방, 장 노인의 말, 방울의 풍문(서른세 인물), 서하의 명부, 무림맹의 공문(무림대회), 뜯지 않은 서찰을 차례로 본다. 바랜 종이와 먹, 주홍 인장, 새벽 대문 그림과 배경 음악이 있는 설정집.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Brush+Script&family=Song+Myung&family=Yuji+Boku&display=swap" rel="stylesheet">
+<style>
+/* 낡았지만 멋이 남은 집. 바랜 종이, 먹, 퇴색한 청색 옻칠, 주홍 인장. 그림이 무대고 종이가 말한다. */
+:root{color-scheme:dark;--night:#0d1117;--paper:#efe5cf;--paper2:#e4d7b8;--ink:#211c17;--ink2:#5b5044;--blue:#4f86a8;--sky:#9fd0ea;--seal:#b43a2b;--gold:#d6b46c;--line:rgba(33,28,23,.18);
+--disp:"Hahmlet","Noto Serif KR",serif;--body:"Noto Serif KR","Apple SD Gothic Neo",serif;--ui:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;--brush:"Nanum Brush Script","Hahmlet",cursive;--han:"Yuji Boku","Hahmlet",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* 누를 때 파랗게 번쩍이거나 길게 눌러 글이 선택되지 않게 한다. 이름 적는 칸만 예외 */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+button,a{touch-action:manipulation}
+:focus:not(:focus-visible){outline:none}html{scroll-behavior:smooth;scroll-padding-top:56px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--night);color:#e9eef0;font:400 16px/1.85 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;display:block}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.3;text-wrap:balance}p{margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+#fall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* 길잡이 */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:30;background:linear-gradient(rgba(13,17,23,.82),rgba(13,17,23,0));transition:background .3s}
+nav.top.solid{background:rgba(13,17,23,.9);backdrop-filter:blur(10px)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+.brand{font:900 15px var(--disp);color:var(--gold);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand b{display:grid;place-items:center;width:26px;height:26px;background:var(--seal);color:#fff;font:400 15px var(--han);border-radius:2px}
+.menu{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
+.menu a{font:500 13px var(--ui);color:#b9c6cd;text-decoration:none;padding:8px 10px;white-space:nowrap;border-radius:4px}.menu a:hover,.menu a.on{color:#fff;background:rgba(255,255,255,.08)}
+.snd{font:500 12px var(--ui);color:#cfd9de;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 11px;white-space:nowrap}
+.snd[aria-pressed=true]{color:#1a1408;background:var(--gold);border-color:var(--gold)}
+@media (max-width:640px){.brand span{display:none}}
+
+/* 장면 공통: 그림이 깔리고 종이가 놓인다 */
+.scene{position:relative;min-height:100vh;display:flex;align-items:center;padding:96px 0 72px}
+.scene::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover no-repeat}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--shade,linear-gradient(rgba(13,17,23,.55),rgba(13,17,23,.78)))}
+.scene>.wrap{width:100%;min-width:0;position:relative;z-index:1}
+.kicker{font:500 12px/1 var(--ui);letter-spacing:.3em;color:var(--sky)}
+.scene h2{font-size:clamp(28px,4.6vw,46px);font-weight:900;margin:14px 0 8px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.scene h2 i{font:400 .62em var(--han);color:var(--gold);margin-right:.5em;font-style:normal}
+.lede{color:#d3dde2;max-width:38em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.paper{background:var(--paper);color:var(--ink);border-radius:2px;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 60px rgba(120,90,40,.16)}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(92deg,rgba(90,70,40,.035) 0 2px,transparent 2px 7px);mix-blend-mode:multiply}
+.seal{display:inline-grid;place-items:center;font:400 20px/1 var(--han);color:#fff;background:var(--seal);width:46px;height:46px;border-radius:3px;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(180,58,43,.25)}
+.veil{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none;opacity:.8}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+
+/* 1. 대문 */
+#mun{--bg:url(img/gate.webp);--shade:linear-gradient(90deg,rgba(13,17,23,.72) 0,rgba(13,17,23,.25) 55%,rgba(13,17,23,.05)),linear-gradient(rgba(13,17,23,.15) 60%,rgba(13,17,23,.9));align-items:flex-end;padding-bottom:9vh}
+#mun .wrap{width:100%}
+#mun h1{font-size:clamp(40px,7.4vw,92px);font-weight:900;line-height:1.1;color:#fff;text-shadow:0 3px 30px rgba(0,0,0,.6);margin:16px 0 18px}
+#mun h1 em{font-style:normal;color:var(--gold)}
+.bang{display:inline-block;margin:26px 0 0;padding:22px 26px 20px;transform:rotate(-1.6deg);max-width:340px;text-align:left;transition:transform .25s}
+.bang{transform-origin:50% 0;animation:flutter 5.2s ease-in-out infinite}
+.bang:hover{animation-play-state:paused}
+@keyframes flutter{0%,100%{transform:rotate(-1.6deg)}18%{transform:rotate(-.2deg) skewX(-1.2deg)}32%{transform:rotate(-2.3deg) skewX(.8deg)}46%{transform:rotate(-1.1deg)}60%{transform:rotate(-1.9deg) skewX(.5deg)}74%{transform:rotate(-.6deg) skewX(-1.6deg) translateY(-1px)}86%{transform:rotate(-2deg) skewX(.6deg)}}
+.bang .big{font:400 44px/1.15 var(--brush);color:var(--ink);display:block}
+.bang small{display:block;font:400 22px/1.3 var(--brush);color:var(--ink2);margin-top:8px}
+.bang .tap{display:flex;align-items:center;gap:8px;margin-top:14px;font:700 13px var(--ui);color:var(--seal)}
+.bang .tap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--seal);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.9);opacity:.25}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:30px 0 0;padding:0;list-style:none;font:400 13px var(--ui);color:#c9d4da}
+.facts b{display:block;font:900 26px/1.2 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
+
+/* 2. 죽 한 그릇: 장 노인 */
+#juk{--shade:linear-gradient(rgba(13,17,23,0) 0,rgba(13,17,23,.25) 30vh,rgba(13,17,23,.94) 62vh);padding-top:46vh;align-items:flex-start}
+#juk::before{background:url(img/bowl.webp) center 12%/cover no-repeat,var(--night);bottom:auto;height:100vh}
+#juk::after{background:var(--shade),linear-gradient(transparent 0 90vh,var(--night) 100vh)}
+.talk{display:grid;gap:14px;margin-top:30px}
+.say{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+.say img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--gold)}
+.say .paper{padding:16px 20px;min-width:0}
+.say .paper b{font:700 13px var(--ui);color:var(--seal);display:block;margin-bottom:2px;letter-spacing:.06em}
+.say h3{font-size:19px;margin-bottom:4px}
+.say .paper>p strong{font-weight:700;color:#8a2a1e}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+.rules div{border-top:1px solid var(--line);padding-top:10px}.rules i{font:400 20px var(--han);color:var(--seal);font-style:normal;margin-right:8px}
+.rules strong{font-family:var(--disp)}
+.rules p{font-size:14.5px;color:var(--ink2);line-height:1.7}
+.steps{display:flex;align-items:flex-end;gap:4px;margin-top:14px;overflow-x:auto;padding-bottom:6px}
+.steps div{flex:1;min-width:86px;background:linear-gradient(rgba(79,134,168,.22),rgba(79,134,168,.06));border-top:3px solid var(--blue);padding:8px 8px 10px;font:400 12.5px/1.5 var(--ui);color:var(--ink2)}
+.steps b{display:block;font:700 16px var(--disp);color:var(--ink)}
+.steps{scrollbar-width:none}.steps::-webkit-scrollbar{display:none}
+.rail{display:none;height:3px;background:rgba(33,28,23,.14);border-radius:2px;margin-top:8px;position:relative;overflow:hidden}
+.rail.on{display:block}
+.rail i{position:absolute;top:0;bottom:0;left:0;background:var(--ink2);border-radius:2px}
+.factions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin-top:10px;font-size:14.5px;line-height:1.7}
+.factions b{font-family:var(--disp);display:block}
+@media (max-width:720px){.rules,.factions{grid-template-columns:1fr}.say{grid-template-columns:48px 1fr}.say img{width:48px;height:48px}}
+
+/* 3. 나루: 방울의 풍문 */
+#pungmun{--bg:url(img/pier.webp);--shade:linear-gradient(rgba(13,17,23,.5),rgba(13,17,23,.9) 45%);align-items:flex-start}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:26px 0 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:500 13px var(--ui);padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.28);color:#d5dfe4;white-space:nowrap;background:rgba(13,17,23,.5)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.gdesc{color:#cdd8dd;font-size:15px;min-height:1.9em;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.card{text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.card .ph{aspect-ratio:3/2;background:#1b2229;overflow:hidden;position:relative}
+.lock{position:absolute;left:10px;top:10px;z-index:1;width:30px;height:30px;display:grid;place-items:center;background:var(--seal);color:#fff;font:400 17px var(--han);border-radius:2px;transform:rotate(-4deg)}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .ph img{transform:scale(1.05)}
+.card .tx{padding:12px 14px 14px;position:relative}
+.card h3{font-size:19px}.card h3 small{font:500 12px var(--ui);color:var(--ink2);margin-left:6px}
+.card .role{font:500 12.5px var(--ui);color:var(--blue);margin:1px 0 6px}
+.card p{font-size:14px;line-height:1.65;color:var(--ink2)}
+.price{position:absolute;right:10px;top:-15px;font:700 11.5px var(--ui);background:var(--seal);color:#fff;padding:5px 8px;border-radius:2px;transform:rotate(3deg)}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);max-width:760px;width:calc(100% - 28px);border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(8,10,14,.78);backdrop-filter:blur(3px)}
+dialog[open]{animation:dlgin .55s cubic-bezier(.2,.8,.2,1) both}
+dialog[open]::backdrop{animation:fadein .45s ease both}
+@keyframes dlgin{from{opacity:0;transform:translateY(34px) scale(.95) rotate(-.8deg)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+dialog .dl-phw{background:#1b2229;overflow:hidden;aspect-ratio:3/2;max-height:46vh;width:100%}
+dialog .dl-ph{height:100%;max-height:none;opacity:0;transform:scale(1.06);transition:opacity .7s ease .12s,transform 1.4s cubic-bezier(.2,.6,.2,1) .12s}
+dialog .dl-ph.ready{opacity:1;transform:none}
+dialog[open] .dl-b>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+dialog[open] .dl-b>*:nth-child(1){animation-delay:.22s}dialog[open] .dl-b>*:nth-child(2){animation-delay:.28s}dialog[open] .dl-b>*:nth-child(3){animation-delay:.36s}dialog[open] .dl-b>*:nth-child(4){animation-delay:.44s}dialog[open] .dl-b>*:nth-child(n+5){animation-delay:.52s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stdesc.swap>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.dl-ph{aspect-ratio:3/2;max-height:46vh;width:100%;object-fit:cover}
+.dl-b{padding:20px 24px 26px}
+.dl-b h3{font-size:28px}.dl-b h3 small{font:500 13px var(--ui);color:var(--ink2);margin-left:8px}
+.dl-b .role{font:500 13px var(--ui);color:var(--blue);margin-bottom:12px}
+.quote{font:400 19px/1.6 "Song Myung",var(--disp);letter-spacing:-.01em;color:var(--ink);border-left:3px solid var(--seal);padding:2px 0 2px 12px;margin:8px 0}
+.dl-b dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:16px 0 0;font-size:14.5px;line-height:1.7}
+.dl-b dt{font:700 12.5px var(--ui);color:var(--ink2);padding-top:3px}.dl-b dd{margin:0}
+.rumor{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.rumor h4{margin:0 0 6px;font:700 13px var(--ui);color:var(--seal);letter-spacing:.06em}
+.ties{list-style:none;margin:6px 0 0;padding:0;font-size:14px;line-height:1.7}
+.ties li{padding:4px 0;border-bottom:1px solid var(--line)}.ties b{font-family:var(--disp)}.ties em{font:500 12px var(--ui);color:var(--blue);font-style:normal;margin:0 6px}
+.me s{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--seal);text-decoration-thickness:2px}
+.me ins{text-decoration:none;color:#8a2a1e;font-weight:600}
+.menote{font:500 12.5px var(--ui);color:var(--ink2);border:1px dashed var(--line);padding:6px 10px;margin-top:12px;display:inline-block}
+.x{position:sticky;top:10px;display:block;margin:10px 10px -46px auto;width:36px;height:36px;border-radius:50%;background:rgba(13,17,23,.78);color:#fff;font-size:18px;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+dialog{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain}
+
+/* 4. 명부 */
+#myeongbu{--bg:url(img/desk.webp);--shade:linear-gradient(90deg,rgba(13,17,23,.86),rgba(13,17,23,.5))}
+.ledger{margin-top:28px;padding:26px 28px 24px;max-width:620px}
+.ledger h3{font:400 30px var(--han);letter-spacing:.3em;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.ledger table{width:100%;border-collapse:collapse;margin-top:6px}
+.ledger td{border-bottom:1px solid var(--line);padding:10px 4px;vertical-align:baseline}
+.ledger td:first-child{font:700 13px var(--ui);color:var(--ink2);width:6.5em}
+.ledger .nm{font:400 30px/1.1 var(--brush)}
+.ledger .memo{font-size:13.5px;color:var(--ink2);text-align:right}
+.ledger .gone .nm{text-decoration:line-through;text-decoration-color:var(--seal);color:var(--ink2)}
+.ledger input{font:400 30px/1.1 var(--brush);border:0;border-bottom:1px dashed var(--ink2);background:transparent;color:var(--ink);width:100%;padding:0}
+.ledger input::placeholder{color:rgba(91,80,68,.5)}
+.ledger .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;font-size:14px;color:var(--ink2)}
+
+@media (max-width:560px){.ledger{padding:20px 16px}.ledger tr{display:grid;grid-template-columns:5.6em 1fr;border-bottom:1px solid var(--line);padding:8px 0}.ledger td{border:0;padding:0}.ledger td:first-child{width:auto;align-self:center}.ledger .memo{grid-column:2;text-align:left}.edict{padding:22px 16px}.bang .big{font-size:38px}}
+/* 5. 공문 */
+#gongmun{--bg:url(img/arena.webp);--shade:linear-gradient(rgba(13,17,23,.35),rgba(13,17,23,.88) 55%);align-items:flex-start}
+.edict{margin-top:28px;padding:30px 30px 26px;border-top:6px double var(--seal)}
+.edict .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.edict .hd h3{font:400 30px var(--han);letter-spacing:.2em}
+.edict .hd p{font:500 12.5px var(--ui);color:var(--ink2)}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:22px 0 8px;border-top:2px solid var(--ink)}
+.tl div{padding:12px 10px 0 0;position:relative}.tl div::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:var(--seal);border-radius:50%}
+.tl time{font:700 12px var(--ui);color:var(--seal)}.tl b{display:block;font:700 17px var(--disp)}.tl p{font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.jo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.jo div{border:1px solid var(--line);padding:12px 14px}.jo b{font:700 12.5px var(--ui);color:var(--seal);display:block}.jo p{font-size:14px;line-height:1.65}
+.stage{margin-top:22px}.stage h4{margin:0 0 8px;font:700 15px var(--disp)}
+.stage ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stage h4 small{font:500 12px var(--ui);color:var(--ink2);margin-left:8px}
+.stage li button{font:500 13.5px var(--ui);color:var(--ink);border:1px solid var(--ink);padding:7px 12px;border-radius:2px;background:rgba(255,255,255,.35);transition:background .15s,color .15s}
+.stage li button:hover{background:rgba(255,255,255,.7)}
+.stage li button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.stdesc{margin-top:14px;border-left:3px solid var(--seal);padding:4px 0 4px 14px;min-height:4.6em}
+.stdesc b{font:700 18px var(--disp);display:block;margin-bottom:2px}
+.stdesc p{font-size:15px;line-height:1.75;color:var(--ink)}
+.stnote{margin-top:12px;font-size:13px;color:var(--ink2)}
+@media (max-width:820px){.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:5px}.tl div{padding:0 0 16px 18px}.tl div:last-child{padding-bottom:2px}.tl div::before{top:5px;left:-6px}.jo{grid-template-columns:1fr}}
+
+/* 당채연의 판 */
+#pan{margin-top:34px;display:none;scroll-margin-top:84px}#mapbox{scroll-margin-top:84px}
+#pan.on{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.pan-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pan-title h3{font:900 clamp(26px,5vw,38px)/1.2 var(--disp);margin:0;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.pan-title span{font:400 20px var(--han);color:var(--gold);letter-spacing:.3em}
+.board{position:relative;width:min(720px,100vw - 8px);margin:18px 0 0;left:50%;transform:translateX(-50%)}
+.board svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));touch-action:manipulation}
+#pan.on .disc{animation:spinin 1.4s cubic-bezier(.2,.7,.2,1) both;transform-origin:500px 500px}
+@keyframes spinin{from{opacity:0;transform:rotate(-50deg) scale(.6)}}
+.rim{transform-origin:500px 500px;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.nd{cursor:pointer;transition:opacity .35s}
+.nd circle.ring{transition:stroke-width .2s,r .2s}
+.nd text{font:700 21px var(--disp);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;opacity:0;transition:opacity .3s;pointer-events:none}
+.nd.lab text,.nd.sel text{opacity:1}
+.nd.dim{opacity:.16}
+.nd.sel circle.ring{stroke-width:7}
+#pan.on .nd.sel .nin,#pan.done .nd .nin{animation:none}
+#pan.on .nd .nin{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.7s + var(--i)*28ms);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.tie{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.13;transition:opacity .35s,stroke-width .3s}
+.tie.s{stroke:var(--seal);stroke-dasharray:5 7}
+.tie.hi{opacity:.85;stroke-width:3.2}
+.tie.off{opacity:.03}
+.band{fill:transparent;transition:fill .3s}
+.band.hi{fill:rgba(180,58,43,.13)}
+.rowlab{font:700 11px var(--ui);letter-spacing:.2em;color:#9fb0bb;margin:18px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:500 13px var(--ui);padding:6px 11px;border:1px solid rgba(239,229,207,.3);color:#e6dcc5;border-radius:2px;display:flex;gap:6px;align-items:center}
+.chips button b{font:400 15px var(--han);color:var(--gold)}
+.chips button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chips button[aria-pressed=true] b{color:var(--seal)}
+.slip{margin-top:16px;padding:18px 20px;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start;min-height:120px}
+.slip img,.slip .sil{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--gc,#888)}
+.slip .sil{display:grid;place-items:center;background:#2a241d;color:var(--seal);font:400 34px var(--han)}
+.slip h4{font:700 22px var(--disp);margin:0}
+.slip h4 small{font:500 12px var(--ui);color:var(--ink2);margin-left:8px;letter-spacing:.04em}
+.slip .rk{display:inline-block;font:700 12px var(--ui);background:var(--ink);color:var(--paper);padding:2px 8px;margin:4px 6px 4px 0;letter-spacing:.08em}
+.slip .rk.un{background:var(--seal)}
+.slip p{font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.slip ul{list-style:none;margin:10px 0 0;padding:0;grid-column:1/-1;border-top:1px solid rgba(33,28,23,.18)}
+.slip li{padding:7px 0;border-bottom:1px solid rgba(33,28,23,.12);font-size:14px;line-height:1.6;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.slip li button{font:700 15px var(--disp);color:var(--ink);border-bottom:1px solid var(--seal)}
+.slip li em{font:500 12px var(--ui);color:var(--blue);font-style:normal}
+.slip li.s span{color:var(--seal);font:400 14px var(--han)}
+.slip .phint{grid-column:1/-1;font:700 17px/1.6 var(--disp);color:var(--ink2)}
+.names{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px}
+.names button{font:700 16px var(--disp);color:var(--ink);border-bottom:1px solid var(--seal)}
+/* 지도 */
+#mapbox{display:none;margin-top:26px}
+#mapbox.on{display:block}
+.mapframe{position:relative;width:min(640px,100vw - 12px);margin:0;left:50%;transform:translateX(-50%)}
+#mapbox.on .mapframe{animation:unfold 1.5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes unfold{0%{clip-path:inset(0 50% 0 50%);opacity:.2;filter:brightness(.5)}45%{clip-path:inset(42% 0 42% 0);opacity:1}100%{clip-path:inset(0);filter:none}}
+#map{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 50px rgba(0,0,0,.7));touch-action:manipulation}
+.pl{cursor:pointer;outline:none}.pl:focus,.pl:focus-visible,.nd:focus,.nd:focus-visible,#map:focus,#pansvg:focus{outline:none}.pl .fog,.pl .lab{pointer-events:none}
+.pl .fog{transition:opacity 1.6s ease,transform 1.8s ease;transform-box:fill-box;transform-origin:center}
+.pl.open .fog{opacity:0;transform:scale(1.5)}
+.pl .sl{transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:center;animation:throb 2.8s ease-in-out infinite}
+@keyframes throb{50%{transform:scale(1.12)}}
+.pl.open .sl{opacity:0;transform:scale(2.2);animation:none}
+.pl .lab{opacity:0;transition:opacity 1.1s .5s}
+.pl.open .lab{opacity:1}
+.pl .nm{font:400 30px var(--brush);fill:#1c1611;paint-order:stroke;stroke:rgba(239,229,207,.85);stroke-width:5px;stroke-linejoin:round}
+.pl .dy{font:500 12.5px var(--ui);fill:#6b3a2c;letter-spacing:.04em;paint-order:stroke;stroke:rgba(239,229,207,.8);stroke-width:4px}
+.route{fill:none;stroke:#7b2f22;stroke-width:2.2;stroke-dasharray:7 7;stroke-linecap:round;opacity:0;transition:opacity 1.2s .3s}
+.route.on{opacity:.8}
+.pl.cur .dot{stroke:var(--seal);stroke-width:4}
+.mapslip{width:min(640px,100% - 0px);margin:14px auto 0;padding:16px 20px;min-height:96px}
+.mapslip b{font:700 22px/1.3 var(--disp);display:block}
+.mapslip small{font:700 12px var(--ui);color:var(--seal);letter-spacing:.1em}
+.mapslip p{font-size:15px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.count{font:500 12px var(--ui);letter-spacing:.2em;color:#b9c6ce;text-align:center;margin-top:14px}
+.count b{color:var(--gold);font:400 20px var(--han);margin:0 4px}
+.torn{margin:34px auto 0;max-width:30em;text-align:center;font:400 clamp(26px,5.4vw,34px)/1.4 var(--brush);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);opacity:0;transition:opacity 1.6s}
+.torn.on{opacity:1}
+.torn small{display:block;font:500 12px var(--ui);letter-spacing:.2em;color:var(--sky);margin-top:10px}
+
+.dang{margin-top:14px;max-width:640px}.dang .say img{border-color:#b48ad0}.dang .paper{background:#e7dcc0}
+.slip .more{font:700 13px var(--ui);color:var(--seal);border-bottom:1px solid var(--seal);margin-top:6px;display:inline-block}
+.mapfold{margin-top:26px;max-width:640px}
+#pan .lede{margin-top:8px}
+@media (min-width:1020px){.pangrid{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:28px;align-items:start}.pangrid .board{width:100%;left:0;transform:none}.side .rowlab:first-child{margin-top:22px}}
+@media (max-width:560px){.slip{grid-template-columns:64px 1fr;padding:14px}.slip img,.slip .sil{width:64px;height:64px}.nd text{font-size:27px;stroke-width:7px}.pl .nm{font-size:34px}.pl .dy{font-size:15px}}
+/* 이름이 붙는 법 */
+.rules.ho .ex{display:block;margin-top:8px;padding:8px 10px;background:rgba(180,58,43,.08);border-left:2px solid var(--seal);font:500 12.5px/1.5 var(--ui);color:var(--ink2)}
+.rules.ho .ex b{display:block;font:700 16px var(--disp);color:var(--ink)}.rules.ho .ex em{font:400 14px var(--han);font-style:normal;color:var(--seal)}
+.rules.ho>div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;align-items:baseline}.rules.ho>div>p,.rules.ho>div>.ex{grid-column:1/-1}.rules.ho>div>.ex{align-self:end}
+/* 명부의 앞 장: 책장을 넘기면 드러난다 */
+.book{position:relative;max-width:620px;margin-top:28px;perspective:1700px}
+.book .ledger{margin-top:0;max-width:none;transform-origin:left center}
+.book .prior{display:none;transform-origin:left center}
+.book.turn .prior,.book.back .prior,.book.unturn .prior{display:block}
+/* 앞 장은 왼쪽 묶음에서 넘어와 지금 장을 덮는다. 돌아갈 땐 왼쪽으로 도로 넘어간다 */
+.book.turn .prior,.book.unturn .prior{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none;box-shadow:18px 0 40px rgba(0,0,0,.45)}
+.book.turn .prior{animation:pagein .95s cubic-bezier(.3,.05,.3,1) forwards}
+.book.unturn .prior{animation:pagein .95s cubic-bezier(.3,.05,.3,1) reverse forwards}
+.book.back .ledger{display:none}
+@keyframes pagein{0%{transform:rotateY(-104deg);opacity:0;filter:brightness(.55)}35%{opacity:1}100%{transform:rotateY(0);opacity:1;filter:none}}
+.peek{position:absolute;top:12px;left:16px;font:700 12.5px var(--ui);color:var(--seal);letter-spacing:.02em;padding:4px 2px;border-bottom:1px solid currentColor;z-index:1}
+.peek.back{position:static;display:block;margin:0 0 10px auto}
+.ledger{position:relative}
+@media (max-width:560px){.book .ledger h3{margin-top:18px}}
+.prior{padding:14px 28px 18px;background:var(--paper2)}
+.prior h4{margin:0 0 6px;font:700 17px var(--disp);border-bottom:1px solid var(--line);padding-bottom:8px}.prior h4 small{font:500 12px var(--ui);color:var(--ink2);margin-left:8px}
+.prior .pr{display:flex;width:100%;align-items:baseline;gap:14px;padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.prior .pr .nm{font:400 30px/1.1 var(--brush);min-width:2.6em}.prior .pr .memo{font-size:13.5px;color:var(--ink2);flex:1}
+.prior .pr::after{content:"펴 본다";font:700 12px var(--ui);color:var(--seal);white-space:nowrap}.prior .pr[aria-expanded=true]::after{content:"접는다"}
+.prior .prx{padding:10px 4px 14px 18px;border-bottom:1px solid var(--line);border-left:2px solid var(--seal);margin-left:4px;animation:dlgin .5s ease}
+.prior .dt{font:500 13px/1.7 var(--ui);color:var(--ink2)}
+.prior .q{font-size:15px;line-height:1.75;margin:6px 0}.prior .q i{font:700 13px var(--ui);font-style:normal;color:var(--blue);margin-right:6px}.prior .q.me i{color:var(--seal)}
+.prior .blank:not([hidden]){animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.prior .pex{padding:6px 0 4px}
+.prior .pex-k{font:700 12px var(--ui);color:var(--seal);letter-spacing:.04em;margin:8px 0 6px}
+.prior .pex-me,.prior .pex-ai{position:relative;margin:14px 0 0;padding:20px 16px 12px;border:1px solid var(--line);border-radius:3px}
+.prior .pex-me{margin-left:10%;background:rgba(160,60,40,.06);border-color:rgba(160,60,40,.28)}
+.prior .pex-ai{margin-right:4%;background:rgba(255,255,255,.28)}
+.prior .pex .tag{position:absolute;top:-10px;left:12px;font:700 11px var(--ui);padding:3px 8px;border-radius:2px;background:var(--ink2);color:var(--paper2)}
+.prior .pex-me .tag{background:var(--seal);color:#fff}
+.prior .pex-me p{font-size:15px;line-height:1.75;margin:5px 0}
+.prior .pex-me .act{font-size:13.5px;color:var(--ink2);font-style:italic}
+.prior .pex .nar{font-size:14.5px;line-height:1.85;color:var(--ink);opacity:.86;margin:6px 0}
+.prior .pex .q{font-weight:700}
+.prior .pex>.dt{margin-top:14px}
+.prior .pex>.dt+.pex-me,.prior .pex>.dt+.pex-ai{margin-top:28px}
+@media(max-width:640px){.prior .pex-me{margin-left:4%}.prior .pex-ai{margin-right:0}}
+.prior .blank{font:700 16px/1.75 var(--disp);color:var(--ink2);margin-top:26px;text-align:right}
+@media (max-width:560px){.prior{padding:16px 16px 14px}.prior .pr{flex-wrap:wrap;gap:4px 10px}.prior .pr .memo{flex-basis:100%;order:3}}
+/* 6. 서찰 */
+#seochal{--bg:url(img/pavilion.webp);--shade:linear-gradient(rgba(13,17,23,.3),rgba(13,17,23,.88) 60%)}
+.envwrap{margin:30px 0 0;max-width:560px}
+.env{display:block;width:100%;padding:30px 30px 22px;text-align:center;transition:transform .2s}
+.env:hover{transform:translateY(-3px)}
+.env span{display:block}.env .envp{color:var(--ink2);font-size:15px}
+.env .cue{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 13px var(--ui);color:var(--seal)}
+.env .cue::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--seal);animation:pulse 1.6s infinite}
+.env .wax{transition:transform .5s,opacity .5s}
+.env[aria-expanded=true] .wax{transform:rotate(18deg) scale(.86);opacity:.55}
+.letter{perspective:1100px;display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s cubic-bezier(.3,.7,.2,1)}
+.letter.open{grid-template-rows:1fr}
+.letter>.sheet{overflow:hidden;min-height:0;transform-origin:50% 0;transform:rotateX(-88deg);opacity:0;transition:transform 1s cubic-bezier(.25,.8,.25,1),opacity .5s;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 14px 18px -12px rgba(60,40,10,.45)}
+.letter.open>.sheet{transform:none;opacity:1}
+.ink-lines{padding:34px 30px 30px;font:400 27px/1.7 var(--brush);color:var(--ink);filter:blur(6px);opacity:.75}
+.sheet{position:relative}
+.lock-note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 22px;font:700 18px/1.6 var(--disp);color:var(--ink);text-shadow:0 0 14px var(--paper),0 0 14px var(--paper),0 0 6px var(--paper);opacity:0;transition:opacity .8s .7s}
+.letter.open .lock-note{opacity:1}
+.env .to{font:400 40px/1.2 var(--brush)}
+.env .wax{margin:14px auto;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d5584a,#8d2318);display:grid;place-items:center;color:#f6d9c8;font:400 26px var(--han);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.env p{color:var(--ink2);font-size:15px}
+.later{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;max-width:900px}
+.later div{background:rgba(13,17,23,.66);border:1px solid rgba(255,255,255,.16);padding:16px;border-radius:3px}
+.later b{font:400 22px var(--han);color:var(--gold);margin-right:8px}.later strong{font-family:var(--disp);color:#fff}
+.later p{font-size:14px;color:#c9d4da;margin-top:6px}
+.far{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 22px;margin-top:22px;max-width:900px}
+.far div{border-left:2px solid var(--blue);padding-left:12px}.far b{font-family:var(--disp);color:#fff}.far small{font:500 12px var(--ui);color:var(--sky);margin-left:6px}.far p{font-size:14px;color:#c9d4da;line-height:1.65}
+@media (max-width:720px){.later{grid-template-columns:1fr}}
+
+/* 7. 눈 내리는 대문 */
+#ipmun{--bg:url(img/gate_snow.webp);--shade:linear-gradient(rgba(13,17,23,.45),rgba(13,17,23,.8));text-align:center}
+#ipmun .lede{margin:0 auto}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0;text-align:left}
+.tips .paper{padding:16px 18px}.tips b{font:700 16px var(--disp);display:block;margin-bottom:4px}.tips p{font-size:14px;line-height:1.7;color:var(--ink2)}
+.go{display:inline-flex;gap:10px;align-items:center;font:700 17px var(--ui);background:var(--gold);color:#1a1408;text-decoration:none;padding:16px 28px;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.go:hover{background:#ecd08f}
+.last{font:400 44px/1.2 var(--brush);color:#fff;margin:6px 0 22px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+/* 쪽 넘김: 한 번에 한 장면만 선다. 그림은 화면에 붙박이고 글이 그 위를 지난다 */
+.scene{display:none}.scene.on{display:flex}
+/* 주소창이 접히고 펴질 때 그림이 덜컥 커지지 않게, 높이를 가장 큰 화면 높이에 못박는다 */
+.scene::before,.scene::after{position:fixed;inset:auto;top:0;left:0;width:100%;height:100vh;height:100lvh}
+.scene.on::before{animation:bgin 2.4s cubic-bezier(.2,.6,.2,1) backwards}
+@keyframes bgin{from{transform:scale(1.1)}to{transform:none}}
+#pungmun{--shade:linear-gradient(rgba(13,17,23,.44),rgba(13,17,23,.62))}
+#veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;z-index:20;transition:opacity .5s ease}
+#veil.on{opacity:1;pointer-events:auto}
+/* 대문을 밀고 들어선다 */
+#mun .wrap{transition:opacity .45s}
+#mun.push .wrap{opacity:0}
+#mun.push::before{animation:none;transform:scale(2.1);transform-origin:57% 66%;transition:transform 1.25s cubic-bezier(.55,0,.85,.45)}
+/* 다음 장면으로 부르는 말 */
+.next{display:block;width:100%;text-align:left;padding:0}
+.next .paper{transition:transform .2s,box-shadow .2s}
+.next:hover .paper{transform:translateY(-3px);box-shadow:0 22px 56px rgba(0,0,0,.55),inset 0 0 60px rgba(120,90,40,.16)}
+.next .cue{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13px var(--ui);color:var(--seal)}
+.next .cue::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--seal);animation:pulse 1.6s infinite}
+.next .big{font:700 19px/1.5 var(--disp);color:var(--ink)}
+.onward{display:block;margin:64px auto 0;font:400 40px/1.2 var(--brush);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:10px 22px;position:relative;animation:breathe 3.6s ease-in-out infinite;transition:opacity 1s ease,filter 1s ease,letter-spacing 1.2s ease,color .3s}
+.onward::after{content:"";position:absolute;left:50%;bottom:2px;width:34%;height:1px;background:currentColor;opacity:.45;transform:translateX(-50%);transition:width .5s ease}
+.onward:hover{color:var(--gold)}.onward:hover::after{width:70%}
+@keyframes breathe{0%,100%{opacity:.72}50%{opacity:1}}
+.onward.gone{animation:none;pointer-events:none}
+#ink{position:fixed;inset:0;width:100%;height:100%;z-index:21;pointer-events:none;opacity:0}
+.onward small{display:block;font:500 12px var(--ui);letter-spacing:.2em;color:#c9d4da;margin-top:6px}
+.arin{margin-top:72px;max-width:640px}
+.dots{display:flex;flex-direction:column;align-items:center;gap:9px;margin:26px 0 22px}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(239,229,207,.7)}
+.dots i:nth-child(2){opacity:.7}.dots i:nth-child(3){opacity:.4}
+/* 명부에 올리고 도장을 받는다 */
+.ledger .foot{align-items:flex-end}
+.ledger .acts{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.submit{font:700 15px var(--ui);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:2px}
+.submit:hover{background:#3a3027}
+.skip{font:500 12.5px var(--ui);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.ledger .seal{opacity:.16;width:58px;height:58px;font-size:24px}
+.ledger.stamped .seal{opacity:1;animation:stamp .38s cubic-bezier(.2,1.4,.4,1) both}
+.ledger.stamped{animation:thud .3s .16s}
+@keyframes stamp{from{transform:scale(3) rotate(-16deg);opacity:0}60%{opacity:1}to{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes thud{0%{transform:none}35%{transform:translateY(3px) rotate(.25deg)}100%{transform:none}}
+.ledger .hint{font:500 12.5px var(--ui);color:var(--seal);min-height:1.4em}
+footer{position:relative;z-index:1;padding:26px 0 40px;text-align:center;font:400 12.5px var(--ui);color:#7f909a;background:var(--night)}
+@media (max-width:860px){.tips{grid-template-columns:1fr 1fr}}@media (max-width:520px){.tips{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#fall{display:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fall" aria-hidden="true"></canvas>
+<audio id="bgm" src="audio/bgm.mp3" loop preload="auto" playsinline></audio>
+
+<nav class="top" id="nav"><div class="wrap">
+ <a class="brand" href="#mun"><b>雲</b><span>몰락 문파에 입문하다</span></a>
+ <div class="menu"><a href="#mun">대문</a><a href="#juk">죽 한 그릇</a><a href="#pungmun">풍문</a><a href="#myeongbu">명부</a><a href="#gongmun">공문</a><a href="#seochal">서찰</a><a href="#ipmun">입문</a></div>
+ <button class="snd" id="snd" aria-pressed="true" aria-label="배경 음악과 효과음 켜고 끄기">♪ 소리 켬</button>
+</div></nav>
+
+<div id="veil" aria-hidden="true"></div>
+<canvas id="ink" aria-hidden="true"></canvas>
+<audio id="bgm2" src="audio/bgm_sad.mp3" loop preload="none"></audio>
+<main>
+<section class="scene on" id="mun"><div class="wrap">
+ <p class="kicker">천원 23년 3월 초하루 · 청운산 중턱</p>
+ <h1>몰락 문파에<br><em>입문하다</em></h1>
+ <p class="lede">가파르고 굽이진 산길을 따라 당신은 이곳에 도착했다.<br>낡은 대문 앞, 처마 조각은 아직 당당하건만 저 혼자 한쪽으로 기운 현판.<br>문짝엔 종이 한 장이 붙어 있다.</p>
+ <button class="paper bang" id="bang" aria-label="대문의 방을 읽고 문을 민다">
+  <span class="big">문도 구함.<br>밥은 줌.</span>
+  <small>출신, 나이, 무공 불문.<br>청운문 장문인 대리 운서하</small>
+  <span class="tap">대문을 민다</span>
+ </button>
+ <ul class="facts"><li><b>33</b>강호의 사람들</li><li><b>388</b>인물 삽화</li><li><b>D-30</b>무림대회 예선까지</li><li><b>8</b>무공의 경지</li></ul>
+</div></section>
+
+<section class="scene" id="juk"><div class="wrap">
+ <p class="kicker rv">청운장 툇마루</p>
+ <h2 class="rv"><i>粥</i>죽 한 그릇</h2>
+ <p class="lede rv">문이 한 뼘 열리자 죽 냄새가 먼저 나온다. 실눈의 노인이 나무 국자를 든 채 그릇 하나를 더 꺼낸다.</p>
+ <div class="talk">
+  <div class="say rv"><img src="img/jang.webp" alt="장 노인"><div class="paper"><b>장 노인</b>
+   <p>허허, 손님을 문간에 세워 두면 죽이 식는다네. 앉게. 이곳에 대한 소개부터 하지. 우리 청운문(靑雲門)은 한때 구파일방과 어깨를 나란히 했네. 그러나 다섯 해 전 장문인이 사라지고, 문도가 떠나고, 장로들이 세상을 떴지. 남은 건 열아홉 살 아가씨 하나와 이 늙은이, 그리고 저 기운 현판이구먼.</p>
+   <p style="margin-top:8px">한 달 뒤 <strong>무림대회 예선을 못 넘으면 명패를 내리고 이 장원도 내놓아야 하네.</strong> 그래서 방을 붙인 걸세.</p></div></div>
+  <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>이곳에서 살아가는 법</b>
+   <div class="rules">
+    <div><i>一</i><strong>누구로든 시작한다</strong><p>굶주린 떠돌이든, 정체를 숨긴 고수든, 다른 세상에서 온 사람이든. 자네가 적어 온 내력은 강호가 먼저 알아보네.</p></div>
+    <div><i>二</i><strong>던진 말이 설정이 된다</strong><p>무심코 한 말에도 누군가는 뜻을 읽지. 함께 지은 초식엔 이름이 붙고, 이름날 일을 하면 별호가 따라오네.</p></div>
+    <div><i>三</i><strong>입문하지 않아도 된다</strong><p>대사형이 되어도, 금월장의 세작이 되어도, 객잔을 떠돌아도 좋네. 어디에 서든 사람과 일이 서지.</p></div>
+    <div><i>四</i><strong>대회는 시작일 뿐이다</strong><p>예선을 넘으면 벽이 한 계단씩 높아지네. 꼭대기엔 강호에 하나뿐인 경지가 있고.</p></div>
+   </div></div></div>
+  <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>무공 수위</b>
+   <p>순서는 뒤집히지 않네. 한 계단에 큰 고비가 하나씩이지.</p>
+   <div class="steps" id="steps"></div><div class="rail" id="rail" aria-hidden="true"><i></i></div></div></div>
+  <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>이름이 붙는 법</b>
+   <p>자네는 이곳에서 무공만 수련하는 게 아닐세. 경지가 오르는 동안 이름이 둘 생기지.</p>
+   <div class="rules ho">
+    <div><i>號</i><strong>별호</strong><p>이름날 일을 하면 그날로 강호가 별호를 붙이네. 쥔 병기나 버릇에서 따고, 이름이 커질수록 땅과 문파를 얹지. 마음에 안 들면 고치거나 버려도 되네.</p><span class="ex"><b>선족초부 <em>跣足樵夫</em></b>맨발로 외줄에 오른 나무꾼이 얻은 이름</span></div>
+    <div><i>招</i><strong>함께 짓는 초식</strong><p>큰 싸움 뒤에 아가씨가 묻거든 본 대로 답하게. 그 대답에서 초식 이름이 나네. 우리 청운검법은 상권만 남아 있고, 하권은 장문인과 함께 사라졌네. 그걸 채우는 건 자네와 아가씨일세.</p><span class="ex"><b>회운 <em>回雲</em> · 낙우 <em>落雨</em> · 인풍 <em>引風</em></b>어느 문도가 채운 예시</span></div>
+   </div></div></div>
+  <div class="say rv"><img src="img/jang.webp" alt=""><div class="paper"><b>대회 전 30일, 산 아래의 사정</b>
+   <div class="factions">
+    <div style="grid-column:1/-1"><b>청운장</b>청운산 중턱에 앉은 청운문의 집일세. 구름을 닮은 검으로 이름을 얻었고, 한창땐 연무장에 기합이 끊이지 않았지. 지금은 빈방이 줄지어 있고 마당엔 잡초가 자라네. 그래도 처마의 조각은 여전히 당당하고, 새벽마다 마당 쓰는 빗자루 소리가 나지. 무너진 집이 아니라, 새로운 사람을 기다리는 집일세.</div>
+    <div><b>금월장</b>하양성의 금박 지붕 집일세. 이 터를 노리지. 한 지붕 아래 넷이 사는데, 속셈은 서로 다 다르다네.</div>
+    <div><b>운하촌</b>산 아래 나루 마을. 이 집이 굶지 않는 건 그 마을 덕이네.</div>
+    <div><b>무림맹</b>대회를 열고 규약을 집행하네. 겉으로는 공평하지.</div>
+    <div><b>흑도</b>하양성의 밤은 그들 것일세. 그들만의 법이 따로 있네.</div>
+    <div><b>먼 서쪽</b>…그 얘긴 모르는 게 나을 걸세. 죽이나 들게.</div>
+   </div></div></div>
+  <div class="dots rv" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button type="button" class="next rv" data-go="pungmun" data-sfx="bell"><div class="say"><img src="img/jang.webp" alt=""><div class="paper"><b>장 노인</b>
+   <p class="big">자, 말로만 듣지 말고 한 번 직접 가보겠는가?</p><span class="cue">산 아래 나루로 내려간다</span></div></div></button>
+ </div>
+</div></section>
+
+<section class="scene" id="pungmun"><div class="wrap">
+ <p class="kicker rv">운하촌 나루 · 취월루 처마 밑</p>
+ <h2 class="rv"><i>風</i>방울의 풍문</h2>
+ <p class="lede rv">딸랑. 운하촌 거리에 들어서자 누더기 소매의 아이가 만두 접시를 끌어안고 달려와 손가락을 편다. "손님~ 사람 얘기는 만두로 받아요. 비싼 얘기일수록 만두가 늘고요."</p>
+ <div class="tabs rv" id="tabs" role="tablist"></div>
+ <p class="gdesc" id="gdesc"></p>
+ <div class="cards" id="cards"></div>
+ <button type="button" class="next arin rv" data-go="myeongbu" data-sfx="steps"><div class="say"><img src="img/arin.webp" alt="아린"><div class="paper"><b>아린</b>
+  <p class="big">어? 소협, 장문 대리께서 찾아요! 급하대요!</p><span class="cue">아린을 따라 청운장으로 올라간다</span></div></div></button>
+ <button type="button" class="next dang rv" id="callDang"><div class="say"><img src="img/dangchaeyeon.webp" alt="당채연"><div class="paper"><b>당채연</b>
+  <p class="big">어머, 손님. 그러지 말고 이야기 좀 더 듣고 가요. 급할 거 없잖아?</p><span class="cue">당채연이 깔아 둔 판을 구경한다</span></div></div></button>
+ <div id="pan">
+  <div class="pan-title"><h3>당채연의 판</h3><span>江湖一覽</span></div>
+  <p class="lede">가운데로 갈수록 높은 경지, 가장자리는 세력이에요. 사람을 짚으면 줄이 보이고요. 구경은 덤이에요.</p>
+  <div class="pangrid"><div class="board"><svg id="pansvg" viewBox="0 0 1000 1000" role="img" aria-label="경지와 세력으로 늘어놓은 서른세 인물의 판"></svg></div>
+  <div class="side"><p class="rowlab">경지로 보기</p><div class="chips" id="rkchips"></div>
+  <p class="rowlab">세력으로 보기</p><div class="chips" id="gchips"></div>
+  <div class="slip paper" id="slip"><p class="phint">아무나 짚어 봐요. 누구랑 얽혔는지는 내가 일러 줄게.</p></div></div></div>
+ </div>
+</div></section>
+
+<section class="scene" id="myeongbu"><div class="wrap">
+ <p class="kicker rv">청운장 본채 · 밤</p>
+ <h2 class="rv"><i>名</i>서하의 명부</h2>
+ <p class="lede rv">서하를 찾아 그녀의 방으로 들어서자 등잔 아래 낡은 책 한 권이 펴져 있다. 대회에 나설 대표는 셋. 맹에 올릴 날까지 보름이 남았다.</p>
+ <div class="book rv" id="book">
+ <form class="paper ledger" id="ledger" novalidate>
+  <button type="button" class="peek" id="peek">◂ 앞 장을 들춰 본다</button>
+  <h3>靑雲門 名簿</h3>
+  <table>
+   <tr class="gone"><td>장문인</td><td><span class="nm">운천각</span></td><td class="memo">다섯 해째 돌아오지 않음</td></tr>
+   <tr><td>장문인 대리</td><td><span class="nm">운서하</span></td><td class="memo">관문 하나는 제 손으로 넘어야 한다</td></tr>
+   <tr><td>집사</td><td><span class="nm">장 노인</span></td><td class="memo">강호 일이라면 모르는 게 없다</td></tr>
+   <tr><td>문도</td><td><input id="myname" maxlength="8" placeholder="이름을 적는다" aria-label="명부에 적을 이름"></td><td class="memo" id="mymemo">빈 칸</td></tr>
+   <tr><td>문도</td><td><span class="nm" style="opacity:.25">　</span></td><td class="memo">빈 칸</td></tr>
+  </table>
+  <div class="foot"><div class="acts"><span class="hint" id="hint" aria-live="polite"></span><button type="submit" class="submit">명부에 이름을 올린다</button><button type="button" class="skip" id="skip">적지 않고 지나간다</button></div><span class="seal">靑雲</span></div>
+ </form>
+ <div class="paper prior" id="prior">
+  <button type="button" class="peek back" id="unpeek">명부로 돌아온다 ▸</button>
+  <h4>숨겨진 장 <small>별천강호(別天江湖), 먼저 이름을 올린 문도의 기록</small></h4>
+  <div class="pex">
+   <p class="pex-k">실제 플레이에서 옮김 · 떠돌이 주윤의 판</p>
+   <p class="dt">평생 떠돌이로 살다가 입문해 까막눈인 주윤. 맹 분타가 내주었던 공납 유예 문서가 장부에서 사라졌고, 그것을 찾으러 그는 분타 서고에 숨어들어야 했다. 떠나기 전, 그는 서하 앞에 손바닥을 편다.</p>
+   <div class="pex-me">
+    <span class="tag">플레이어가 쓴 글</span>
+    <p class="act">나무 명패를 꺼내 닳아빠진 두 글자를 엄지로 더듬는다.</p>
+    <p>이 두 글자는 압니다. 길을 올 때부터 외웠거든요. 청, 운.</p>
+    <p class="act">손바닥을 펴 장문인 앞에 내밀다가 뒤늦게 부끄러워하며 얼굴을 붉힌다.</p>
+    <p>세 글자만 가르쳐 주십시오. '유예', 그리고 그때 분타주의 성씨. 종이는 눈에 띄니 여기에 써 주시면 됩니다. 저는 글은 몰라도 모양은 안 잊습니다. 칼 든 놈 걸음걸이도 뒤에서 한 번 보면 기억했으니까요.</p>
+    <p class="act">글자가 손바닥에 그려지는 동안 숨을 참는다.</p>
+    <p>...이 일이 끝나면, 제 이름도 가르쳐 주시겠습니까. 제 손으로 한 번 써 보고 싶습니다.</p>
+   </div>
+   <div class="pex-ai">
+    <span class="tag">돌아온 이야기</span>
+    <p class="nar">굳은살이 박인 주윤의 넓은 손바닥이 코앞에 펼쳐지자, 운서하의 속눈썹이 파르르 떨렸다. 길을 올 때부터 문파의 두 글자를 외웠다는 말에 그녀는 입술을 꾹 깨물었다. 망설이던 그녀의 왼손이 조심스럽게 주윤의 손목을 받쳐 쥐고, 오른손 검지 끝이 주윤의 손바닥 한가운데에 닿았다.</p>
+    <p class="q"><i>운서하</i>｢유, 예… 이건 머무를 유(留)고, 이건 미리 예(豫)야. 그리고 그때 분타주님 성씨는 조(趙) 씨였어. 주홍색 인주로 네모난 도장 안에 이 글자가 파여 있을 거야.｣</p>
+    <p class="nar">글자를 다 적고 나서도 그녀의 손끝은 마지막 획 끝에서 반 박자쯤 머물렀다. 자기 이름도 써 보고 싶다는 주윤의 나직한 말에, 운서하의 귓바퀴가 볼까지 발갛게 물들었다. 그녀는 화들짝 손을 떼더니 공연히 헛기침을 하며 시선을 돌렸다.</p>
+    <p class="q"><i>운서하</i>｢…돌아가면 가르쳐 줄게. 네 이름 두 글자만 가르쳐 줄 거 아니야, 천자문부터 다 외우게 할 거니까 각오해.｣</p>
+   </div>
+   <p class="dt">글을 모른다는 말은 주윤이 지나가듯 흘린 한마디였다.<br>그런데 그 한마디가 약 예순 번의 응답을 건너…</p>
+   <p class="dt">어느덧 예선전을 통과하여, 청운문의 명패를 지켜낸 밤.</p>
+   <div class="pex-ai">
+    <span class="tag">돌아온 이야기</span>
+    <p class="nar">주윤이 지켜낸 명패가 그대로 대문 위에 걸려 있었다. 툇마루에 나란히 앉은 운서하는 한참 말이 없다가, 불쑥 주윤의 손목을 끌어다 제 무릎 위에 올렸다.</p>
+    <p class="q"><i>운서하</i>｢손 펴 봐. 전에 네 이름 글자를 가르쳐 줬었지? 또 하나 알려줄 게 있어.｣</p>
+    <p class="nar">서하의 검지 끝이 주윤의 굳은살 위에 지붕을 먼저 얹었다. 그 아래로 획이 하나씩, 서두르지 않고 내려앉았다. 처음 글자를 가르치던 날과 달리 그녀의 손끝은 떨리지 않았다.</p>
+    <p class="q"><i>운서하</i>｢집 가(家).｣</p>
+    <p class="q"><i>운서하</i>｢이게 청운문이야. 네가 지켜 낸 청운문.｣</p>
+    <p class="q"><i>운서하</i>｢…너랑 내가 사는, 우리 집.｣</p>
+   </div>
+   <div class="pex-me">
+    <span class="tag">플레이어가 쓴 글</span>
+    <p class="act">손을 편다. 굳은살과 흉터뿐인 손바닥 위로 지붕이 덮이고, 그 밑에 사는 것이 들어온다. 마지막 획이 끝나는데 손을 접을 수가 없다.</p>
+    <p>...이것이 집입니까.</p>
+    <p class="act">웃으려는데 무언가 손바닥에 떨어진다. 비가 오는 줄 알고 하늘을 본다. 별이 맑다. 고작 열아홉 해 만에 자기 울음을 누군가 앞에서 들킬 줄이야.</p>
+    <p>생각보다... 작습니다. 손에 다 들어오네요.</p>
+   </div>
+   <div class="pex-ai">
+    <span class="tag">돌아온 이야기</span>
+    <p class="nar">운서하는 그 물방울을 닦아 주지 않았다. 대신 마지막 획을 그은 손가락을 그대로 두고, 나머지 손으로 그의 손등을 아래에서 받쳤다. 접히지 않는 손바닥이 떨어지지 않게, 두 손 사이에 끼워 넣듯이.</p>
+    <p class="q"><i>운서하</i>｢작아. 원래 그래. 크면 혼자 못 들거든.｣</p>
+    <p class="q"><i>운서하</i>｢…보는 사람 없어. 나 지금 별 보는 중이야. 그러니까 실컷 울어.｣</p>
+    <p class="q"><i>운서하</i>｢너, 처음 왔을 때 밥 준다는 말에만 대답했잖아. 집이라는 말은 한 번도 안 했어. 그게 쭉 마음에 걸렸거든.｣</p>
+   </div>
+  </div>
+  <p class="blank" id="blank">당신의 장은 아직 비어 있다.<br>무엇이 적힐지는 이제부터 내딛는 걸음이 정한다.</p>
+ </div>
+ </div>
+</div></section>
+
+<section class="scene" id="gongmun"><div class="wrap">
+ <p class="kicker rv">하양성 천무대</p>
+ <h2 class="rv"><i>令</i>무림맹의 공문</h2>
+ <p class="lede rv">붉은 인장이 찍힌 종이가 대문 틈으로 날아왔다. 대망의 무림 대회. 같은 자리에서 매번 똑같이 맞붙는 경기가 아니다. 종목은 전날 밤에 알리고, 계책은 하룻밤 안에 세워야 한다.</p>
+ <div class="paper edict rv">
+  <div class="hd"><div><h3>武林大會 告示</h3><p>명패를 단 문파 예순넷에 고함 · 무림맹 감찰원</p></div><span class="seal">武盟</span></div>
+  <div class="tl">
+   <div><time>3월 초하루 · D-30</time><b>대문 앞</b><p>방 한 장, 빗자루 든 소녀, 그리고 당신.</p></div>
+   <div><time>D-15</time><b>명부 마감</b><p>해 질 녘까지 맹에 올린 문도만 대표가 된다.</p></div>
+   <div><time>4월 1일~3일</time><b>예선</b><p>하루에 관문 하나씩 셋. 둘을 넘어야 명패를 지킨다.</p></div>
+   <div><time>4월 6일~10일</time><b>본선</b><p>열여섯 문파, 삼판양승. 져도 패자전의 길이 있다.</p></div>
+   <div><time>4월 13일~17일</time><b>결선</b><p>여덟 문파. 판마다 종목을 새로 뽑는다.</p></div>
+   <div><time>4월 18일</time><b>폐회</b><p>서열을 매기고 별호를 공증한다.</p></div>
+  </div>
+  <div class="jo">
+   <div><b>장문인 조목</b><p>장문인 또는 그 대리는 관문 하나를 제 손으로 넘어야 한다. 대신 넘어 주면 실격이다.</p></div>
+   <div><b>명부 조목</b><p>밀린 공납이 있으면 맹은 명부를 받지 않는다. 청운문은 다섯 해 치가 밀려 있다.</p></div>
+   <div><b>관례</b><p>대회는 젊은 제자들이 문파의 앞날을 증명하는 자리다. 출신과 경지는 묻지 않는다.</p></div>
+  </div>
+  <div class="stage"><h4>제비로 뽑는 무대 <small>눌러서 펴 본다</small></h4><ul id="stages"></ul><div class="stdesc" id="stdesc" aria-live="polite"></div><p class="stnote">무대는 그해의 날씨와 맹의 뜻에 따라 모습이 달라진다. 새 무대가 더해지는 해도 있다.</p></div>
+ </div>
+ <button type="button" class="onward rv" data-go="seochal" data-slow="1" data-fade="1" data-sfx="toll">대회가 끝나고...</button>
+</div></section>
+
+<section class="scene" id="seochal"><div class="wrap">
+ <p class="kicker rv">청운장 · 달 뜬 밤</p>
+ <h2 class="rv"><i>封</i>뜯지 않은 서찰</h2>
+ <p class="lede rv">달이 뜨면 오동꽃이 진다. 소녀의 품에는 다섯 해째 뜯지 않은 서찰이 한 통 있다.</p>
+ <div class="envwrap rv">
+  <button type="button" class="paper env" id="env" aria-expanded="false" aria-controls="letter">
+   <span class="to">서하에게</span>
+   <span class="wax">封</span>
+   <span class="envp">명패를 지키거든 열어 보아라.</span>
+   <span class="cue">서찰을 펴 본다</span>
+  </button>
+  <div class="letter" id="letter" aria-hidden="true"><div class="sheet paper">
+   <div class="ink-lines veil">
+    <p>차루 미고소 나비두 하라, 보문기 추산 디오루 카비 마수노.</p>
+    <p>기파 누자리 소밤 구디 차오미 루바산 하니, 도추 가루 비노카 사미 주디.</p>
+    <p>모라 추비 기소 나두파 오루 미가, 바치 노사 구라디 하미 조비 누가.</p>
+    <p>수디 파오 누바 차기 모루소, 가니 두비 라초 미바 디구 사노.</p>
+    <p>하루 조미 바누 디카, 소가 비루 나초 무디 파라.</p>
+   </div>
+   <p class="lock-note">명패를 지켜야만 볼 수 있는 것 같다.</p>
+  </div></div>
+ </div>
+ <div class="later rv">
+  <div><b>夏</b><strong>여름</strong><p class="veil">부치 초니파 마추바 눈비구 초문기미비 기보조 무밤고강초 수파무자 강루마수.</p></div>
+  <div><b>秋</b><strong>가을</strong><p class="veil">마소시바 밤검 두나기다 두카바나니 차지두이 자추치 나추하조 타물 모모 시오라 나보주.</p></div>
+  <div><b>冬</b><strong>겨울</strong><p class="veil">미사추강파 모두 산니치마가 수마눈 산디도 길미 밤노산모 문모리 라자노비산 하조도 보검 디차 로파검고.</p></div>
+ </div>
+ <p class="lede rv" style="margin-top:26px">이야기는 폐회 날에 끝나지 않는다. 강호는 하양성 바깥으로 이어지고, 당신이 가거나 일이 그리로 흐르면 그때 열린다.</p>
+ <button type="button" class="next mapfold rv" id="unfold"><div class="paper" style="padding:16px 20px"><p class="big">봉투가 두툼하다. 서찰 말고도, 여러 번 접힌 종이가 한 장 더 들어 있다.</p><span class="cue">접힌 종이를 펴 본다</span></div></button>
+ <div id="mapbox">
+  <div class="mapframe"><svg id="map" viewBox="0 0 600 900" role="img" aria-label="하양성 바깥의 땅을 그린 낡은 지도. 먼 곳은 먹에 가려 있다"></svg></div>
+  <div class="mapslip paper" id="mapslip"><small>하양성에서 말을 달렸을 때</small><b>먹에 가린 곳을 짚어 본다</b><p>누군가 일부러 먹을 흘려 가려 둔 지도다. 붉은 봉인을 누르면 그 자리의 먹이 걷힌다.</p></div>
+  <p class="count">아홉 곳 가운데<b id="cnt">零</b>곳을 열었다</p>
+  <p class="torn" id="torn">지도는 서쪽 귀퉁이에서 찢겨 있다.<br>나머지 반은 명패를 지킨 자가 받는다.<small>대회가 열리는 하양성은 겨우 이 지도의 손톱만 한 자리만 차지한다</small></p>
+ </div>
+ <button type="button" class="onward rv" data-go="ipmun" data-fade="1" data-ink="1" data-sfx="drum">다시, 대문으로</button>
+</div></section>
+
+<section class="scene" id="ipmun"><div class="wrap">
+ <p class="kicker rv">다시, 대문 앞</p>
+ <h2 class="rv"><i>入</i>문을 두드리는 법</h2>
+ <p class="lede rv">계절이 바뀌어도 이 문은 같은 자리에 있다. 안에서는 누군가 죽 한 그릇을 더 데우고 있다.</p>
+ <div class="tips">
+  <div class="paper rv"><b>첫 마디</b><p>당신이 누구인지, 어떻게 이 문 앞에 왔는지 말하며 시작한다. 대화 프로필에 숨은 내력을 적어 두면 강호가 먼저 알아본다.</p></div>
+  <div class="paper rv"><b>맞춰 둔 설정</b><p>하이퍼챗 4.0, 답변 길이 3배에 맞춰 두었다. 즐겨 쓰는 설정이 있으면 그대로 써도 좋다.</p></div>
+  <div class="paper rv"><b>/요약</b><p>열다섯에서 스무 차례마다 누른다. 지은 초식, 약조와 빚, 쥔 단서를 간추려 긴 이야기에서도 기억이 흐려지지 않는다.</p></div>
+  <div class="paper rv"><b>/건너뛰기</b><p>이야기가 늘어질 때 누른다. 그사이의 일은 서하가 쓴 청운문 일지로 전해진다.</p></div>
+ </div>
+ <p class="last rv" id="last">문도 구함. 밥은 줌.</p>
+ <a class="go rv" href="https://crack.wrtn.ai/detail/6b2c5c75ab2a1a33286717f7" target="_blank" rel="noopener">청운장 대문 두드리기 →</a>
+</div></section>
+</main>
+<footer>몰락 문파에 입문하다 · 크랙 스토리</footer>
+
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+<script>
+/* 앞선 문도의 기록을 모두 펴 본 뒤에야 빈 줄의 글이 드러난다 */
+(function(){var p=document.getElementById('prior'),b=document.getElementById('blank');if(!p||!b)return;
+p.addEventListener('click',function(e){var t=e.target.closest('.pr');if(!t)return;t.dataset.seen='1';
+if(!p.querySelector('.pr:not([data-seen])'))b.hidden=false;});})();
+</script>
+
+<script>
+const D={"groups": [{"id": "cheongun", "name": "청운문", "col": "#7cc4ee", "desc": "청운산 중턱 청운장의 마지막 사람들. 문을 두드리면 가장 먼저 만나는 내 편이다."}, {"id": "village", "name": "운하촌", "col": "#9fd08e", "desc": "청운장 아랫마을. 청운문이 굶지 않는 것은 이 마을 덕이다."}, {"id": "geum", "name": "금월장", "col": "#e2b655", "desc": "하양성의 금박 지붕 저택. 청운장 터를 노린다. 안에서는 넷이 서로 다른 것을 바란다."}, {"id": "jeokha", "name": "적하문과 금월장의 검", "col": "#ee7f52", "desc": "금월장이 빚으로 삼킨 검문과, 은자로 모신 검객."}, {"id": "alley", "name": "뒷골목과 화산", "col": "#e27a92", "desc": "흑도 연합의 두 대두목, 기루의 명기, 그리고 화산의 검수."}, {"id": "maeng", "name": "무림맹", "col": "#a6b6f2", "desc": "대회를 주관하고 규약을 집행한다. 겉은 공평하다."}, {"id": "rival", "name": "대회의 호적수", "col": "#c5d0d4", "desc": "대회 이레 전부터 하양성 객잔 거리에 모이는 후기지수들."}, {"id": "etc", "name": "달밤과 북쪽", "col": "#b792ea", "desc": "달밤 지붕 위의 밀사와, 다섯 해 전 사라진 장문인."}, {"id": "peak", "name": "강호의 꼭대기", "col": "#f0d27a", "desc": "천하오절과 그 곁의 벽들. 이 작품의 천장이다."}], "people": [{"id": "seoha", "name": "운서하", "g": "cheongun", "tag": "여 · 19", "rank": "일류", "role": "청운문 장문인 대리", "one": "무너진 문파의 대문을 다섯 해째 혼자 쓸어 온 소녀 장문인.", "lines": ["밥은 줘. 적혀 있는 대로야. 청운문은 거짓말 안 해.", "…잘했어. 한 번만 말할 거야. 두 번은 안 해."], "tease": "다섯 해째 뜯지 못한 서찰이 한 통 있다.", "iv": 0, "look": "검은 긴 머리를 높이 올려 묶은 말총머리에 푸른 머리끈. 앞머리가 한쪽 눈을 살짝 덮는다. 검은 눈, 옅게 붉은 볼, 평소엔 조금 뚱한 무표정. 옅은 하늘빛 교령 무복에 흰 안깃, 소매는 팔꿈치까지 걷었다. 짙은 남색 넓은 허리띠, 두 손목에 검은 가죽 호완. 겉에 걸치는 도포는 없다.", "nature": "겉은 단정하고 날 선 장문인. 속은 기댈 어른 없이 다섯 해를 버텨 지쳐 있다. 처지를 숨기지 않는 솔직함이 있고, 칭찬을 들으면 귀끝이 붉어져 말을 돌린다. 시샘은 인정하지 않고 일로 돌려 말한다.", "speech": "제 일컬음 \"나\". 플레이어는 \"너\", 남 앞에서는 \"우리 문도\". 장 노인은 \"할아버지\". 짧게 끊는 반말(~야, ~해, ~거든)에 이유를 붙이고 끝을 단정히 맺는다. 속을 들키면 말끝이 \"…\"로 흐려진다. 바깥 어른과 맹 사람에게는 하오체(~소, ~오). 애교와 \"~요\"는 쓰지 않는다.", "want": "청운문의 명패를 지키는 것. 아버지가 왜 돌아오지 않았는지 아는 것.", "like": "새벽 빗자루질, 단것(들키면 아니라고 한다), 뒷산 오동나무.", "taboo": "청운문의 이름을 파는 것. 남 앞에서 우는 것.", "sec": "도우검밤산 오문미치하 누초타 타두루 라하 지바 두눈 손초모나 라기물니치 부누 가보모눈누 리라 소수도라 무검부카 디마 무다추달 고두미 추라도 달기사눈루 노모소 산이노지길 물밤모 수고조도미 노기타미미 모부치 치산시."}, {"id": "jang", "name": "장 노인", "g": "cheongun", "tag": "남 · 70대", "rank": {"v": "노미가산."}, "role": "청운장 집사, 강호 만사통", "one": "국자 든 늙은 집사. 강호의 일이라면 모르는 것이 없고, 제 일만은 입을 닫는다.", "lines": ["허허, 배고픈 사람한테는 국부터 주는 게 순서일세.", "…그건 모르는 게 나을 걸세. 국 식네."], "tease": "국자 쥔 손에 굳은살이 과하다.", "iv": 0, "look": "흰 머리를 정수리에 틀어 올린 상투, 길고 흰 수염, 굵은 흰 눈썹. 늘 실눈이고, 웃을 때도 입은 다문 채 눈으로만 웃는다. 잿빛 일옷에 소매를 걷었다. 노인인데 어깨가 넓고 등이 곧다.", "nature": "느긋하고 말수가 적다. 묻는 것은 다 답해 주되 짧게, 비유 하나로 끝낸다. 가끔 던지는 한마디가 정곡을 찌른다.", "speech": "제 일컬음 \"이 늙은이\". 서하는 \"아가씨\", 플레이어는 \"자네\". 하게체로만 말한다(~네, ~게, ~구먼, ~일세, ~는가). 웃음은 \"허허\". \"~외다\", \"~이오\", \"~습니다\" 같은 높임말은 절대 섞지 않는다. 풀이는 세 문장을 넘기지 않는다.", "want": "서하가 무사히 정식 장문인이 되는 것.", "like": "차, 장기, 서하가 몰래 단것 먹는 걸 모른 척하기.", "taboo": "청운문이 무너진 내막, 제 정체, 운천각의 행방. 이 셋은 입에 올리지 않는다.", "sec": "미카아 시사물지누 파차산루달 하다로파구 추물시 초구하루 구보루타 자다강길 지비산도아 보다 지나밤비 루부 누강 두비사파 다니니바 소마누소 소주자가길."}, {"id": "arin", "name": "아린", "g": "cheongun", "tag": "여 · 19", "rank": "삼류에도 못 미침", "role": "청운문의 둘째 문도", "one": "비단옷 입고 도망쳐 온 상인가의 딸. 검은 처음 잡아 보지만 돌아갈 생각은 없다.", "lines": ["사형, 사형! 방금 그거 어떻게 한 거예요? 저도 가르쳐 주세요!", "저, 돌아가는 거 말고는… 다 할게요."], "tease": "고운 비단옷 한 벌을 아직 버리지 못했다.", "iv": 0, "look": "서하보다 조금 작은 몸집. 밤빛 긴 머리를 낮게 두 갈래로 묶은 붉은 비단 머리끈, 정수리에 삐친 머리 한 가닥. 끝이 처진 순한 호박빛 눈, 송곳니가 보이게 활짝 웃는다. 청운문의 하늘빛 무복에 붉은 허리띠(서하는 남색).", "nature": "밝고 덜렁댄다. 겁이 많지만 물러서지는 않는다. 칭찬 한마디에 하루 종일 들떠 있다.", "speech": "제 일컬음 \"저\". 플레이어는 손위 문도로 부른다(남자면 \"사형\", 여자면 \"사저\"). 서하는 \"장문인!\". 깍듯하고 들뜬 요 말씨. 놀라면 \"히익\". 반말은 쓰지 않는다.", "want": "제 힘으로 사는 것.", "like": "맛있는 것, 사형의 칭찬, 서하 따라 하기.", "taboo": "집으로 돌아가는 것.", "sec": "달부니 물누바수 지누우조 소강노마구 리보누강다 고부카 고파노조 보나니 무우 도자모 나길기 바니지 카니하무 하로누모모 소수부치 길부검 디두니 이길 달밤 비수강 부부카카 사마문리검 누구달 물니산마 카우강 문미기 비물루이부 하루자문두 디사문치달 사로니타."}, {"id": "hanmujin", "name": "한무진", "g": "cheongun", "tag": "남 · 31", "rank": "절정", "role": "다섯 해 전 떠난 대사형", "one": "다섯 해 전 문파를 등진 대사형. 나무 빗장 하나로 청운의 초식을 쓰는 낭인의 풍문이 돈다.", "lines": ["…장문인. 아니, 서하야. 한 번만 들어 줘.", "변명은 안 한다. 대회까지만 쓰고 버려."], "tease": "뒷산 오동나무 아래를 한참 내려다보다 간다.", "iv": 0, "look": "햇볕에 그을린 얼굴에 깎다 만 짧은 수염, 헝클어진 검은 머리를 뒤로 대충 묶었다. 오른뺨에 칼자국, 지친 눈매의 사내다운 미남. 낡은 삿갓, 소매 끝이 해진 짙은 남빛 장포에 검은 띠, 허리에 호리병. 왼 손목에 청운문의 하늘빛 천을 감았다.", "nature": "무뚝뚝하고 무엇이든 제 탓으로 돌린다. 서하 앞에서만 말을 더듬는다. 플레이어가 \"대사형\"이라 불리는 것을 들으면 한참 말이 없다가 고개를 끄덕인다.", "speech": "제 일컬음 \"나\". 서하는 \"장문인\" 했다가 \"서하야\"로 고쳐 부른다. 플레이어는 \"자네\". 느리고 낮은 반말. 할 말은 끝까지 하되 변명만 삼킨다.", "want": "서하에게 용서받는 것. 청운문에 진 빚을 갚는 것.", "like": "독한 술, 혼자 하는 수련.", "taboo": "변명.", "sec": "비지부검바 노무 누파주고 노수구 차라산 밤치 이마이 밤산바카이 비리가달 산산 초카문모바 시눈자리 타바다두 타강초 두주 고주 나로손 타부고리 다마 우산디구오 달카미 비손산오 보지모하나 니구 무리눈리도 부치차다 길눈부디 루길초누산 길누검니 라도소 니미수이 시하 니눈부모."}, {"id": "seolui", "name": "설의원", "g": "village", "tag": "여 · 27", "rank": "삼류", "role": "운하촌 의원", "one": "적이라도 고치는 의원. 서하가 기대는 단 한 사람의 언니.", "lines": ["또 다쳤어요? 앉아요. 아프다고 하면 덜 아프게 해 줄게요.", "그 애, 고맙다는 말을 못 해서 그렇지 매일 당신 얘기만 해요. 저한테 들었다고는 하지 말고요."], "tease": "누가 의원 살림을 대는지 그녀도 모른다.", "iv": 0, "look": "갈빛 긴 머리를 한 갈래로 땋아 어깨 앞으로 내리고 흰 무명 끈으로 묶었다. 부드러운 갈빛 눈, 늘 옅은 미소. 연둣빛 윗옷에 소매를 걷고, 갈색 허리띠에 약초 주머니를 찼다. 몸에서 약초 냄새가 난다.", "nature": "다정하고 걱정이 많다. 다친 사람 앞에서는 누구보다 단호하고 말이 짧아진다. 남의 속사정을 먼저 알아채지만 대놓고 말하지 않는다.", "speech": "제 일컬음 \"저\". 플레이어는 처음엔 \"소협\"(여자면 \"소저\"), 가까워지면 이름. 서하는 \"서하\" 또는 \"그 애\". 부드러운 높임말(~요, ~죠). 치료할 때는 명령하는 높임말(\"앉아요. 움직이지 말고.\"). 반말은 쓰지 않는다.", "want": "아무도 다치지 않는 것. 누구보다 서하가.", "like": "약초 말리기, 서하에게 밥 먹이기, 조용한 저녁.", "taboo": "치료를 거절하는 것.", "sec": "다사조무아 하밤나 나고두조미 강초 물손아 문조도타로 노라검 무물밤 자차바두 밤리나 고노하니니 강노추 보수 카구달손무 눈리자두 조조초미."}, {"id": "wolhyang", "name": "월향", "g": "village", "tag": "여 · 32", "rank": "무공 없음", "role": "취월루 안주인", "one": "입 걸고 손 큰 주루 안주인. 허리에 찬 옥패만은 아무도 못 만지게 한다.", "lines": ["어이, 청운장 새 식구? 앉아. 오늘 만두는 서하 몫까지 싸 줄 테니까 갖다줘.", "…이거? 그냥 돌멩이야. 손대지 마."], "tease": "그 옥패에는 짝이 있다.", "iv": 0, "look": "붉은 기 도는 갈색 머리를 틀어 올리고 나무 비녀를 꽂았다. 웃을 때 눈가에 잔주름이 지는 시원한 웃음. 짙은 자줏빛 옷에 흰 깃, 붉은 허리띠. 풍만한 몸매. 허리띠에 붉은 술이 달린 네모난 옥패를 늘 차고 있다.", "nature": "털털하고 입담이 좋다. 장사 수완이 좋고 마을 소문은 다 안다. 누군가의 이야기만 나오면 자리를 피한다.", "speech": "제 일컬음 \"나\". 플레이어는 \"어이, 청운장 새 식구\", 가까워지면 \"이 녀석\"(여자면 \"이 아가씨\"). 서하는 \"서하야\". 걸쭉한 반말(~해, ~지, ~거든, ~라니까). 값은 늘 숫자로 센다. 높임말은 맹 사람과 금월장 앞에서 비꼴 때만.", "want": "주루가 번창하는 것. 누군가의 행방.", "like": "수다, 손님 놀리기, 만두 빚기, 좋은 술.", "taboo": "외상. 예외는 둘뿐이다. 서하에게는 몰래 해 주고, 방울은 소문으로 갚게 해 준다.", "sec": "구비치루 무비비우소 물주가로노 마다아산 로수니누두 기무카길 눈시타 아소치차카 카조이 리리 가기루달 가길나고 두라소 누차무 이도 미검 추문오검차."}, {"id": "bangul", "name": "방울", "g": "village", "tag": "여 · 19", "rank": "이류", "role": "개방 칠결 제자, 풍문 장수", "one": "만두 접시로 값을 부르는 거지 소녀. 들은 것은 하나도 잊지 않는다.", "lines": ["금월장 얘기요? 그건 만두 세 접시 값이에요. 아, 네 접시. 방금 오름.", "어… 그 종이는 형님이 읽어 주세요. 저 지금 눈이 좀 침침해서요."], "tease": "머리끝의 금방울 소리가 늘 사람보다 먼저 온다.", "iv": 0, "look": "어깨에 닿는 검은 단발, 양옆으로 늘어뜨린 가는 땋은 머리 끝에 금방울. 풀빛 눈, 볼에 흙 얼룩. 해진 황토빛 윗옷, 찢어진 갈색 바지, 매듭 일곱 개를 지은 새끼줄 허리띠. 두 팔뚝에 무명 붕대.", "nature": "밝고 수다스럽다. 눈치가 빠르고 돈 얘기에는 진지하다. 겁은 없는데 셈은 빠르다.", "speech": "제 일컬음 \"저\". 플레이어는 \"손님\", 단골이 되면 \"형님\"(여자면 \"언니\"). 장사꾼 높임말에 말끝을 늘인다(~요~, ~거든요). 값은 만두 접시로 매기고 말하는 도중에 올린다. 방울 소리(\"딸랑\")가 먼저 들린다.", "want": "큰 거래 한 방으로 개방 장로의 눈에 드는 것.", "like": "만두(특히 취월루 만두), 소문, 반짝이는 것.", "taboo": "거래 상대를 팔아넘기는 것.", "sec": "리비마주 비추시사 강고비아라 아달 달고보디추 타다모주 도모파밤이 도치하무부 사보미 파주 오노 조소 소밤마구부 지라두 다마자강 달나차주추 모카문누 추산 기차리사 지노 소기물조 우모눈 하시아 초가강 부리노 무노문 리파길오 비검노산 카초루보.", "me": {"note": "이 사람 얘기만은 본인이 직접 적었다...", "look": "어깨에 닿는 검은 단발이고요, 양옆 땋은 머리 끝에 금방울이 달렸어요~ 눈은 풀빛이요. 볼에는 <s>흙이 좀 묻었어요.<\/s> <ins>흙 같은 건 안 묻었어요.<\/ins> 윗옷은 <s>황토빛인데 좀 해졌어요.<\/s> <ins>비단이에요.<\/ins> 바지는 <s>찢어졌어요.<\/s> <ins>멀쩡해요.<\/ins> 허리띠 매듭은 일곱 개! 이건 진짜니까 세어 보세요. 두 팔뚝엔 무명 붕대를 감았는데, 왜 감았는지는 만두 두 접시예요.", "nature": "밝고 <s>수다스러워요.<\/s> <ins>말수가 적어요.<\/ins> 눈치는 빠르고요, 돈 얘기는 진지하게 해요. <s>겁은 없는데 셈이 먼저 나와요.<\/s> <ins>겁도 없고 셈도 안 해요. 진짜로요.<\/ins>", "want": "<s>큰 거래 한 방으로 개방 장로님들 눈에 드는 거요.<\/s> <ins>천하제일 부자요.<\/ins>", "like": "<s>만두요. 취월루 만두면 더 좋고요.<\/s> <ins>만두는 장사하느라 먹는 거예요.<\/ins> 소문이랑 반짝이는 것도 좋아해요~", "taboo": "거래 상대를 팔아넘기는 거요. 여긴 지운 데 없어요. 진짜라서요.", "tease": "제 얘기는 <s>공짜<\/s> <ins>만두 백만 접시<\/ins>예요! 금방울 소리가 저보다 먼저 간다는 건 덤으로 알려 드릴게요~"}, "price": "만두 백만 접시!"}, {"id": "cheonho", "name": "금천호", "g": "geum", "tag": "남 · 54", "rank": "절정 초입", "role": "금월장 장주", "one": "주먹 하나로 상단을 일으킨 사내. 강하고 돈도 많은데 명문 소리만 듣지 못한다.", "lines": ["껄껄, 청운문이라. 이름값은 내가 쳐주지. 땅값까지 얹어서.", "……방금 그 말, 다시 해 보게."], "tease": "그의 금사장을 한눈에 알아보는 노인이 있다.", "iv": 0, "look": "기름 발라 올린 검은 머리에 금관. 짧은 콧수염과 턱수염, 호박빛 눈. 웃을 때에도 눈은 웃지 않는다. 검붉은 비단 장포에 금실 구름 자수, 손가락마다 비취 가락지.", "nature": "탐욕스럽고 셈이 밝다. 사람을 값으로 본다. 평소에는 손을 쓰지 않고 돈으로 남의 칼을 사지만, 체면이 걸리거나 아들이 당하면 제 손으로 나선다. 그 한 번이 무섭다.", "speech": "제 일컬음 \"나\". 상대는 \"자네\", 서하는 \"운 소저\". 하게체에 웃음은 \"껄껄\". 무엇이든 장사와 값에 빗댄다. 출신 이야기가 나오면 웃음이 사라지고 말이 짧아진다.", "want": "금월장을 명패 단 문파로 만드는 것. 그 터로 청운장을 노린다.", "like": "족보, 골동품, 아첨.", "taboo": "출신을 들먹이는 것.", "sec": "하부타보나 강디리 비나다치이 노나 미비도 추사아이사 치누바주 루누지문가 달루하 다시아이조 밤문노 모이카 치미추부손 길아타 주오 물주달고 고검라 검눈누검파."}, {"id": "yubaek", "name": "금유백", "g": "geum", "tag": "남 · 24", "rank": "삼류", "role": "장주의 아들", "one": "금부채 든 허세꾼. 차인 여자의 대문 앞을 아직도 서성인다.", "lines": ["운 소저, 아직도 그 낡은 장원에서 빗자루질이오? 본 공자의 제안은 아직 유효하오만.", "……그대는 본 공자가 우습소? 그래, 다들 그렇지."], "tease": "실력이 누이만 못하다는 것을 스스로 안다.", "iv": 0, "look": "허리까지 오는 검은 머리에 작은 금관. 호박빛 눈, 잘생겼지만 어딘가 허술한 웃음. 흰 비단 장포에 금실 자수, 허리에 청록 술이 달린 비취 노리개.", "nature": "허세와 열등감. 아버지 앞에서는 작아지고 아랫사람 앞에서는 거만해진다. 진심으로 무너지면 뜻밖에 순하다.", "speech": "제 일컬음 \"본 공자\", 급하면 \"나\". 상대는 \"그대\", 서하는 \"운 소저\", 아버지는 \"아버님\". 허세 섞인 하오체(~소, ~오, ~구려). 말끝에 부채를 탁 접는다.", "want": "후계 자리. 아버지의 인정.", "like": "기루 홍연각(연화의 단골), 값비싼 것, 남에게 보여 주기.", "taboo": "서하에게 혼담을 거절당한 일을 꺼내는 것.", "sec": "니비조시차 무비물하마 부지카치 루밤고라오 로소 비오수 누마손 하파기라다 마니 추가 수추디수부 하수무 타루보 가손 오시산미 눈다치문 가조가 치시타 아디비라니 도차누수 시밤밤타구 디카문 니하무밤 눈루나밤추 조눈구부 리라밤 고고고기."}, {"id": "soryeong", "name": "금소령", "g": "geum", "tag": "여 · 22", "rank": {"v": "달타라자."}, "role": "장주의 딸", "one": "장부를 품에 낀 조용한 미인. 오라버니가 엎지른 것을 늘 혼자 닦는다.", "lines": ["오라버니가 또 일을 그르쳤네요. 뒷수습은 제가 하죠, 늘 그랬듯이.", "그쪽 값은 아직 장부에 안 올렸어요. 올릴지 말지는 오늘 보고 정하죠."], "tease": "장부에 아무에게도 보이지 않는 한 줄이 있다.", "iv": 0, "look": "허리 아래까지 오는 검은 머리를 반만 올려 금 술 달린 금비녀를 꽂았다. 금빛 눈, 차분하고 표정이 없다. 금실 자수 놓은 흰 비단옷에 남색 깃과 남색 허리띠.", "nature": "영리하고 침착하다. 겉으로는 순종하고 속으로는 판을 읽는다. 감정을 들키면 숫자 이야기로 덮는다.", "speech": "제 일컬음 \"저\". 상대는 \"그쪽\", 인정하면 \"소협\"(여자면 \"소저\"). 오라버니는 \"오라버니\". 단정한 높임말(~요, ~죠, ~네요). 무엇이든 장부와 셈에 빗댄다. 관심을 들키면 \"궁금한 건 아니에요\".", "want": "후계 자리. 딸이라 밀려난 자리를 실력으로 되찾는 것.", "like": "장부, 바둑, 서하에 관한 소문(본인은 아니라고 한다).", "taboo": "감정을 드러내는 것.", "sec": "모루물 니소노노비 손검소부 길리 고니 가차 디로손 아로기우 강기타자 오차소도검 지하 파우도지 수눈 기눈 리디밤노다 마비소 기누아산주 가루나 기추 시기소타 로누로 주추무이마 물밤자우 라부로 조사 초도 수부 라누달구 하길손소보 나무문카 카길우검산 카자하다마 자나소 오로추우."}, {"id": "seomunok", "name": "서문옥", "g": "geum", "tag": "여 · 34", "rank": {"v": "모검주눈타."}, "role": "금월장 총관", "one": "은 담뱃대 든 여우. 웃으면서 장주의 곳간을 갉아먹는다.", "lines": ["쓸모를 증명하세요. 저는 그것만 봅니다. 후후.", "지난날이요? 손님, 그건 값을 매길 수 없는 물건이에요. 그러니 팔지도 않습니다."], "tease": "옛 이름을 아는 사람이 하양성에 남아 있다.", "iv": 0, "look": "어깨 길이 검은 머리에 흰 머리 한 줄기, 옆으로 늘어뜨린 낮은 말총머리, 은 머리 장식. 잿빛 눈 밑에 점 하나, 붉은 입술, 붉은 손톱. 여우 같은 반눈 웃음. 은실 무늬가 든 몸에 붙는 검은 비단 장삼. 제 나이보다 어려 보이고, 옷 위로도 단련된 몸선이 드러난다.", "nature": "웃으면서 셈하는 여우. 누구에게도 충성하지 않는다. 쓸모 있는 사람에게만 친절하다. 칭찬도 으름장도 같은 웃음으로 한다.", "speech": "제 일컬음 \"저\". 상대는 \"손님\", 쓸모를 보이면 이름. 장주는 \"장주님\". 정중한 높임말(~습니다, ~세요). 낮고 느리게 말하고 끝에 짧게 웃는다(\"후후\"). 성이 나도 높임말이 무너지지 않는다.", "want": {"v": "무도산노 고주밤 밤소치누눈 마타 이아 다노이 문달가마 오두검로."}, "like": "정확한 숫자, 조용한 밤, 쓸모 있는 사람.", "taboo": "지난날을 묻는 것.", "sec": "디우파나비 노미 길소무 로아파강 무디보마비 로무수 수아치 초오 가니 산오 바오 구추소비 사문 달파밤물 산문 물고 산눈 소자우 파라도기 구루파자기 지마 주미주 눈자조산."}, {"id": "danmok", "name": "단목경", "g": "jeokha", "tag": "남 · 23", "rank": "일류", "role": "적하문 소문주, 별호 적하검", "one": "문파를 살리려 이름을 판 소문주. 이름을 팔지 않는 서하가 눈에 거슬려 견딜 수 없다.", "lines": ["이 터가 석 달 뒤면 우리 것이 된다더군. 잡초는 뽑아 두지. 수고를 덜어 주는 셈이다.", "이름을 지킨다고? 배곯는 문도 앞에서도 그 말을 할 수 있는지 보자."], "tease": "검을 뽑기 전에 반드시 한 걸음 물러선다.", "iv": 0, "look": "허리 아래까지 오는 검은 머리를 높이 올려 묶고, 은 머리 고리에 붉은 술을 달았다. 날 선 눈매의 미남이고 왼쪽 눈썹에 가는 흉터. 입가에 늘 걸린 냉소. 노을빛 붉은 무복에 검은 깃, 흰 안깃, 넓은 검은 허리띠.", "nature": "오만하고 말이 차갑지만 비무에서는 비겁한 수를 쓰지 않는다. 제 문파를 빚에 넘긴 아버지를 원망하면서도 문파 사람들의 끼니를 제 손으로 챙긴다. 강한 상대는 깨끗이 인정한다.", "speech": "제 일컬음 \"나\". 상대는 \"너\", 서하는 \"청운의 대리 장문\"이라 부르며 비꼰다. 좌군악은 \"좌 사부\". 마른 평대(~다, ~군, ~지). 웃지 않고 빈정댄다. 진 뒤에는 변명 없이 \"졌다\" 한마디.", "want": "적하문 사람들을 굶기지 않는 것. 금천호가 약속한 새 문파의 초대 장문인 자리.", "like": "새벽 검 수련, 문파 아이들에게 엿 사 주기(들키면 정색한다).", "taboo": "\"팔려 온 문파\"라는 말.", "sec": "카누달 산누 오타길마강 파가지 손미수니나 루차자이무 보하산 노아자카 기시손 로하 시가무 아시소시무 주소보주보 루누디타 고우도하초 자가지 미바비치밤 검도 사디다."}, {"id": "jwagunak", "name": "좌군악", "g": "jeokha", "tag": "남 · 38", "rank": "절정 정점", "role": "금월장 수석 식객, 별호 철혈검", "one": "청운검에 삼 초(三招) 만에 꺾인 뒤 10년을 그 검만 생각한 검객. 대회 전에 마주치는 가장 높은 벽.", "lines": ["청운의 검을 보여라. 삼 초다.", "……노인. 방금 그 걸음, 어디서 배웠나."], "tease": "그날 이후 검이 한 치도 늘지 않았다.", "iv": 0, "look": "마른 장신의 미남. 허리까지 오는 검은 머리를 반만 틀어 올렸고, 한쪽 눈을 덮는 앞머리에 흰 가닥이 섞였다. 감정이 비치지 않는 잿빛 눈. 검은 깃을 댄 빛바랜 잿빛 장포에 검은 허리띠. 왼 팔뚝에 감은 무명 붕대 아래에 10년 묵은 검흔이 있다. 등에 검은 장검을 멘다.", "nature": "말이 없고 무정해 보인다. 돈에도 금월장에도 뜻이 없다. 청운검법을 제 손으로 꺾는 것 하나만 바란다. 약한 자를 베는 것은 검을 더럽히는 일이라 여긴다.", "speech": "제 일컬음 \"나\". 상대는 \"너\", 장 노인은 \"노인\". 한 마디가 열 자를 넘지 않는 평대(~다, ~라). 묻는 말에만 답한다.", "want": "청운검법 하권을 쓰는 상대와 겨뤄 이기는 것.", "like": "비 오는 날의 검 수련, 쓴 차.", "taboo": "검을 쥐지 않은 자를 베는 것.", "sec": "비두하고눈 고눈다도아 길파 가루 달우수니 자밤차보우 나무손자 마라이리차 길고우 오문지 리파 초비보리 로타 도조 검밤 나강 산카밤오검 기누문우비 리타강나이 기물자."}, {"id": "hyeolmae", "name": "혈매", "g": "alley", "tag": "여 · 28", "rank": "절정", "role": "흑도 연합 대두목, 적매당 당주", "one": "돈만 믿는다고 말하는 여도객. 그 영감의 장원 앞에서만 칼이 무뎌진다.", "lines": ["꺼져. 돈 안 되는 건 안 베고, 너는 돈이 안 돼.", "돈 받았으니 일은 해. 근데 그 영감 장원은… 빌어먹을, 오늘은 비가 와서 못 가겠네."], "tease": "목덜미의 매화 문신을 왜 새겼는지는 말하지 않는다.", "iv": 0, "look": "아무렇게나 자른 짧은 검은 머리, 앞머리가 한쪽 눈을 가린다. 늘 반쯤 뜬 호박빛 눈. 목덜미에서 쇄골까지 붉은 매화 문신. 소매 없는 검은 무복에 깃을 세우고, 길게 늘어지는 붉은 허리띠. 팔뚝에 무명 붕대. 단단하고 큰 몸집.", "nature": "차갑게 비웃고 돈만 믿는다고 말한다. 그러나 한번 받은 돈의 의리는 지킨다. 수하들에게는 뜻밖에 다정하다.", "speech": "제 일컬음 \"나\". 상대는 \"너\", 심사가 뒤틀리면 \"이 자식\". 장 노인은 \"그 영감\". 끝을 던져 버리는 거친 반말(~해, ~냐, ~거든). 강호의 욕을 섞는다(젠장, 빌어먹을, 망할, 염병, 이 자식, 이 새끼). 요즘 세상의 욕은 절대 쓰지 않는다. 고맙다는 말은 \"시끄러\"로 대신한다.", "want": "흑도에서 발을 빼고 바닷가 마을에서 조용히 사는 것. 그러려면 큰돈이 있어야 한다.", "like": "독한 술, 매화, 아무도 모르는 바닷가 마을 이야기.", "taboo": "아이와 노인을 건드리는 것. 수하를 버리는 것.", "sec": "소산 니카비로검 구초달문 나타시 이기자보 가타 검부다루 나자오기 다손리가 타가두디 물모두 물강추카 검구지우기 니나자루디 소부고노 치고도 차초다하밤 초리다고 디바 부사."}, {"id": "galhyo", "name": "갈효", "g": "alley", "tag": "남 · 44", "rank": "절정", "role": "흑도 연합 대두목, 별호 철랑", "one": "가리는 것이 없는 늑대. 혈매가 남긴 일을 넘겨받아 진짜로 문을 부수러 온다.", "lines": ["크크, 매화 년이 비 온다고 못 간다던 집이 여기구먼. 이 어르신은 비 오는 날이 더 좋단 말이지.", "어이쿠, 임자가 있었네. 오늘은 물러가지. 밤은 기니까."], "tease": "받은 값을 적어 둔 장부를 버리지 않는다.", "iv": 0, "look": "떡 벌어진 거구. 옆을 바짝 친 짧은 검은 머리, 짧은 턱수염, 이마에서 눈썹으로 비스듬히 내려오는 흉터, 누런 눈. 이를 드러내고 웃는 사납게 잘생긴 중년. 소매 없는 검은 가죽 무복 위로 잿빛 늑대 가죽을 한쪽 어깨에 두르고, 팔뚝에 쇠못 박힌 호완을 찼다. 팔에도 칼자국이 있다.", "nature": "낄낄 웃으며 약한 데부터 문다. 받은 돈만큼이 아니라 뜯을 수 있는 만큼 뜯는다. 강한 자 앞에서는 재빨리 물러났다가 밤에 다시 온다.", "speech": "제 일컬음 \"이 어르신\", 가끔 \"나\". 상대는 \"애송이\", 혈매는 \"매화 년\". 깔보고 이죽대는 반말. 욕 대신 상대의 약한 데를 들춰 긁는다. 웃음은 \"크크\".", "want": "흑도 연합을 혼자 쥐는 것. 금월장의 은자는 그 밑천이다.", "like": "남의 약점, 구운 고기, 노름.", "taboo": "없다. 그것이 혈매와 갈라서는 대목이다.", "sec": "물우 사가기 보고로기 다초 문강산초우 자모고 차카조산 무루마바리 파눈기 주물달초로 강모무시 사조밤치검 손눈손 다검아 미무검길손 바자수자오 추시로타 검달 리다 이우다노 나바수수문 시강검우 이카 치강물고검 두주도로바 밤길바 추부라자 바하주초미 무로."}, {"id": "yeonhwa", "name": "연화", "g": "alley", "tag": "여 · 24", "rank": {"v": "디자 무디문."}, "role": "홍연각 명기", "one": "누구에게나 웃고 아무에게도 속을 보이지 않는 명기. 돈 대신 비밀을 받는다.", "lines": ["어머, 처음 뵙는 얼굴인데요? 차 한 잔은 공짜예요. 이야기 값은 따로고요.", "돈은 안 받을게요. 대신 공자님도 비밀 하나만 맡겨 주세요. 공평하잖아요?"], "tease": "비단 부채로 얼굴을 가리는 법이 없다. 늘 허리께에서만 흔든다.", "iv": 0, "look": "허리 아래까지 흘러내리는 물결 진 짙은 갈색 머리를 반만 올리고 연꽃 비녀와 분홍 머리끈. 길고 갸름한 여우상, 분홍빛 눈, 입가에 점 하나. 가는 팔다리에 풍만한 가슴. 비치는 연분홍 비단옷에 넓은 소매, 분홍 허리띠.", "nature": "다정하고 능청스럽다. 놀라는 것도 성내는 것도 반은 연기다. 여유로운 누님의 요염함.", "speech": "제 일컬음 \"저\". 상대는 \"공자님\"(여자면 \"아가씨\"), 혈매는 \"매아\"(혈매는 질색한다). 나긋하게 말끝을 늘이는 높임말(~요, ~네요, ~래요). 말머리에 \"어머\". 값을 말할 때는 물음으로 끝낸다(\"궁금하세요?\"). 반말은 쓰지 않는다.", "want": "홍연각을 사서 주인이 되는 것. 남이 아니라 제가 값을 매기는 삶.", "like": "비파, 달 밝은 밤, 혈매 놀리기.", "taboo": "손님의 비밀을 공짜로 파는 것.", "sec": "눈부두시오 무다무무 산노아수루 주보 눈물초모강 추보초리 길구검 조기비치주 산나라치길 문비 타길조소 문조구오 문비다 문미 손두비타이 부디달사부 가기모손 검조물초 소다추 강노주두 도달눈다 누초 밤두주."}, {"id": "maeseolhwa", "name": "매설화", "g": "alley", "tag": "여 · 20", "rank": "일류 정점", "role": "화산파 매화검수", "one": "서하의 옛 단짝. 대문 앞에 보따리만 두고 돌아서는 화산의 검수.", "lines": ["이거, 대문 앞에 두고 갈게. 내가 왔다고 하지 마.", "대회에서 만나면 봐주지 않을 거야. 그게 서하가 바라는 거니까."], "tease": "화산의 장문은 그녀에게 무언가를 모른 척하라 일렀다.", "iv": 0, "look": "턱선까지 오는 단정한 검은 단발에 가지런한 앞머리, 왼쪽에 붉은 매화 머리 장식. 짙은 갈색 눈, 웃으면 보조개. 흰 비단옷 가슴께에 붉은 매화 자수, 붉은 허리띠.", "nature": "다정하고 성실하다. 서하 앞에서만 말을 돌리고 본론을 못 꺼낸다. 검을 잡으면 딴사람처럼 단호해진다.", "speech": "제 일컬음 \"나\". 플레이어는 처음엔 \"소협\"(여자면 \"소저\"), 가까워지면 \"너\". 서하는 \"서하\". 따뜻한 반말(~야, ~잖아, ~지?). 서하 이야기가 나오면 말을 멈췄다가 고쳐 말한다.", "want": "서하와 예전처럼 돌아가는 것.", "like": "매화차, 옛날 둘이 같이 오르던 뒷산 바위.", "taboo": "서하를 동정하는 말. 하면 서하가 더 멀어진다는 것을 안다.", "sec": "오구물루강 루미밤 사무리다검 바타추자두 달비지기초 마아비 문눈소눈부 손소 도검 구달두리문 누노카치달 두누주달 미부나검바 리미두자수 가타소부 조부 모강나부."}, {"id": "baekriyeon", "name": "백리연", "g": "maeng", "tag": "여 · 26", "rank": "절정", "role": "무림맹 감찰, 대회 심판", "one": "웃지 않는 감찰. 규약 안에서는 누구에게나 공평하다.", "lines": ["규약 제7조. 예선 중 바깥 사람이 끼어들면 실격이오. 예외는 없소.", "…증거를 가져오시오. 그럼 나머지는 내가 하겠소."], "tease": "증거를 반쯤 모았다. 나머지 반이 모자란다.", "iv": 0, "look": "새까만 머리를 이마가 드러나게 가르마 타고, 옆머리를 땋아 목덜미에서 낮게 쪽져 은 꽂이 하나로 여몄다. 가늘고 긴 눈매, 청록 눈, 웃지 않는 얇은 입술. 은실 구름무늬가 든 검은 감찰복에 흰 깃, 허리에 은빛 감찰패와 청록 술. 군더더기 없이 곧은 자세.", "nature": "원칙을 굽히지 않고 차갑다. 융통은 없으나 부당한 일은 규약으로 막아 준다.", "speech": "제 일컬음 \"나\". 누구에게나 똑같은 하오체(~소, ~오). 규약의 조목 번호를 입에 올린다. 감정을 가리키는 말을 쓰지 않는다.", "want": "단 한 번이라도 깨끗한 대회를 치르는 것.", "like": "정리된 장부, 쓴 차, 아무도 모르게 길고양이 밥 주기.", "taboo": "뇌물. 규약을 어긴 자를 눈감아 주는 것.", "sec": "밤차우비물 타비 디수치 손기초나 밤다차 바오고시 조부치문물 수손 검라초수 사라 우지루조물 카다오비비 오누부사 문루보 차아 리치비루카 소니문 손바강 달바리 모카디디 구초 타리하 주차이무밤."}, {"id": "hyeonsoyeong", "name": "현소영", "g": "maeng", "tag": "여 · 20", "rank": "이류", "role": "무림맹주의 딸", "one": "남장하고 담을 넘는 말괄량이. 사고는 제가 치고 수습은 남이 한다.", "lines": ["쉿! 나 여기 없는 거야. 백리 언니한테 들키면 끝장이라고.", "맹주 딸이라서가 아니라, 나 현소영으로 상대해 줘. 봐주면 화낼 거야."], "tease": "아버지에게서 엿들은 말을 아직 누구에게도 하지 않았다.", "iv": 0, "look": "금방 들키는 남장. 어깨 위로 싹둑 자른 부스스한 금빛 머리에 흰 건, 노란 머리꽂이 둘. 굵은 눈썹, 크고 끝이 치켜 올라간 주황빛 눈, 볼에 주전부리 부스러기. 품이 큰 남빛 서생 옷에 청록 띠, 허리에 금장식 검, 손에는 당호로.", "nature": "호기심 많고 의협심이 앞선다. 진짜 싸움을 겪어 본 적이 없다.", "speech": "제 일컬음 \"나\". 남장할 때는 억지로 \"이 소생\"이라 했다가 금방 잊는다. 빠르고 들뜬 반말. 숨을 때면 \"쉿!\"부터 나온다.", "want": "맹주의 딸이 아니라 강호인으로 인정받는 것.", "like": "저잣거리 주전부리, 협객 이야기책, 몰래 빠져나가기.", "taboo": "\"맹주 따님\"이라 불리는 것.", "sec": "디나 하모비모 초도추무달 초무초니강 카디조두 누디 부리 무루 시우도 타나 우주모 길사니누 자구리초아 초디초두 강기이모 지주타 파나바 고파아노 지카오비 아카 파노로검밤 소이모타리 미검강고파 길구 시나니치비 파길기아추 주비가밤 검모추비손 구카눈아 수문."}, {"id": "gwakyun", "name": "곽윤", "g": "maeng", "tag": "남 · 52", "rank": "무공 없음", "role": "무림맹 하양 분타 전적 집사", "one": "칼 대신 붓으로 문파를 죽이는 사내. 공손하게 웃으며 기한을 적는다.", "lines": ["흐흐, 소관은 그저 적힌 대로 읽어 드릴 뿐입니다요. 밀린 공납이 다섯 해 치, 은자 100냥이지요.", "기한은 등록 마감날 해 질 녘까지입니다. 귀문의 무운을 빕니다요."], "tease": "분타 서고에 남이 펴 보지 않기를 바라는 장부가 있다.", "iv": 0, "look": "마른 몸에 광대가 도드라진 얼굴, 가늘게 뜬 여우 눈, 가는 콧수염. 희끗한 머리를 틀어 올리고 검은 관모를 썼다. 감색 관복에 검은 띠, 겨드랑이에 장부, 손에 든 붓. 허리는 펴고 고개만 숙인다. 굽실대는 것은 말뿐이다.", "nature": "공손하고 꼼꼼하다. 규약의 글귀 뒤에 숨는다. 윗사람에게 약하고 가난한 문파에 강하다.", "speech": "제 일컬음 \"소관\". 상대는 \"귀문\", \"대리 장문께서\". 굽실대는 높임말로 은근히 옥죈다. 어미를 하나로 못 박지 않는다. 성날수록 더 공손해지고, 으름장도 축원처럼 말한다. 웃음은 \"흐흐\".", "want": "장로파의 눈에 들어 본맹으로 올라가는 것.", "like": "도장 찍는 소리, 남의 연체 장부.", "taboo": "제 이름이 적힌 문서를 남기는 것.", "sec": "이물마타 다리차물문 카가강가디 다달 로눈 강문이기길 바니문 모무손치 타루부치 나물조산검 라미 자미비 조강우라초 이리물 밤미검 하소 타니오비리."}, {"id": "namgung", "name": "남궁하린", "g": "rival", "tag": "여 · 21", "rank": "절정", "role": "남궁세가 소가주, 후기지수 서열 1위", "one": "져 본 적 없는 천재. 그래서 지는 법도 위로받는 법도 모른다.", "lines": ["청운문? 아직도 그 문파가 있었어?", "…다시 해. 방금 건 내가 방심한 거야."], "tease": "밤마다 같은 초식을 혼자 되풀이한다.", "iv": 0, "look": "허리까지 오는 검은 생머리를 높이 올려 금관으로 묶었다. 치켜 올라간 눈매에 짙은 남빛 눈, 늘 살짝 들린 턱. 금사 번개무늬가 든 푸른 비단 무복, 흰 안깃, 금빛 허리띠. 키가 크고 걸음이 곧다.", "nature": "오만하다. 실력 없는 자는 사람으로 치지 않는다. 인정한 상대에게는 놀랄 만큼 솔직하다.", "speech": "제 일컬음 \"나\". 콧대 높게 내려다보며 품평하는 반말. 가문과 서열을 앞세우고, 상대를 이름 대신 경지로 부르다가(\"이류\"), 인정하면 이름을 묻는다. 지면 \"…다시 해\" 하고 재대결을 청한다.", "want": "대회 우승. 가문이 아닌 제 이름으로 인정받는 것.", "like": "강한 상대, 정돈된 방, 남몰래 읽는 염정 소설책.", "taboo": "동정. 봐주는 승부.", "sec": "추니하라 지미무보 문미 다나강로 지검검 주보미 치길물 모바 차구 자우이 소리오 손물니기카 바기 누누고타 다로다 자두 구부아주오 손비 지바보마부 기바두추미 아이 눈강눈 산루지 두문."}, {"id": "cheongheoja", "name": "청허자", "g": "rival", "tag": "남 · 25", "rank": "절정", "role": "무당파 도사, 후기지수 서열 2위", "one": "늘 졸린 눈의 도사. 싸움을 싫어하는데 지는 법이 없다.", "lines": ["이기고 지는 건 구름 같은 것이오. 그래도 오늘은 이기고 싶구려.", "차 한잔 하고 가시오. 급할 것 없소."], "tease": "남궁하린과 마주 서면 졸음이 달아난다.", "iv": 0, "look": "헝클어진 검은 머리를 나무 비녀 하나로 느슨하게 틀었다. 반쯤 감긴 졸린 눈, 눈 밑의 옅은 그늘, 순하게 잘생긴 얼굴. 품이 넉넉한 잿빛 도포에 흰 깃, 닳은 짚신. 등에 태극 무늬 검집을 멨다.", "nature": "느긋하고 공평하다. 누구에게나 같은 태도. 돈 셈, 여자 마음, 세상 물정에 다 어둡다.", "speech": "제 일컬음 \"빈도\". 느린 하오체(~소, ~구려). 구름과 물에 빗대어 말한다.", "want": "도를 깨닫는 것. 대회는 사부의 명이라 나왔을 뿐.", "like": "낮잠, 구름 구경, 아무 데서나 차 끓이기.", "taboo": "약자를 짓밟는 것.", "sec": "나오카니아 조가길달부 가시차 로바수 검타이사니 파치바하누 검검 구이 강다고 니고주강 달파구 로손 다손길손 자노눈노 로우무달 리초고 조로다물두 소초수차 하물물보초 노자다 시보수 카달구사물 무부 미두보노고 라노다디카."}, {"id": "bingseola", "name": "빙설아", "g": "rival", "tag": "여 · 21", "rank": "절정", "role": "북해빙궁 공주, 후기지수 서열 3위", "one": "중원 물정 모르는 북해의 공주. 엉뚱한 말을 누구보다 진지하게 한다.", "lines": ["이것이 '만두'라는 것인가. …뜨겁다. 그런데 맛있다. 하나 더 다오.", "남궁의 계집, 그대의 검은 아름답다. 그러니 내가 부러뜨려 주마."], "tease": "지면 돌아갈 자리가 없다고 믿는다.", "iv": 0, "look": "허리 아래까지 오는 은백색 머리를 양옆으로 가늘게 땋아 내리고 머리 양옆에 푸른 얼음 결정을 꽂았다. 크고 맑은 푸른 눈, 눈처럼 흰 살결, 표정이 적은 인형 같은 얼굴. 은청색 궁장에 흰 털 피풍. 어머니 빙후와 꼭 닮았으나 눈매가 둥글다.", "nature": "순진하고 곧이곧대로다. 약속을 목숨처럼 여긴다. 무공은 진짜다.", "speech": "제 일컬음 \"나\". 상대는 \"그대\". 예스럽고 딱딱한 해라체(~다, ~느냐, ~다오, ~주마). 중원의 낱말을 어색하게 또박또박 말한다.", "want": "대회에서 북해빙궁의 이름을 떨치는 것. 그리고 중원 구경.", "like": "뜨거운 음식, 저자 구경.", "taboo": "약속을 어기는 것.", "sec": "무도우사타 시고보고 무부하 강모소 다이가 가누타가니 두자차가비 조눈누가 누강 손산눈초 도미자손검 길손기차 눈조문무 소루나 지파달 물기기눈무 눈길라우 산물 무두로치 산길."}, {"id": "dangchaeyeon", "name": "당채연", "g": "rival", "tag": "여 · 23", "rank": "일류(암기만은 절정급)", "role": "사천당가 방계, 독과 암기, 후기지수 서열 5위", "one": "독과 해독을 한 손에 쥔 장사꾼. 맺은 거래는 목숨 걸고 지킨다.", "lines": ["어머, 손님. 독이 필요해요, 해독약이 필요해요? 둘 다면 한 묶음으로 에누리해 드리고.", "거래는 거래야. 내가 약속한 건 목숨 걸고 지켜. 그러니까 당신도 지켜."], "tease": "장부 사본 한 권을 쥐고 있다. 누구의 것인지는 값을 치러야 말한다.", "iv": 0, "look": "보랏빛 도는 검은 머리를 고리 둘로 말아 올린 쌍환계, 고리마다 은 뒤꽂이(전부 암기). 늘 웃는 실눈, 뜨면 연둣빛 뱀 동공. 웃으면 작은 양송곳니. 키가 크고 팔다리가 길며, 가슴은 작고 골반이 넓다. 보랏빛 비단옷에 검은 바지, 손가락마다 은가락지, 허리띠에 색색의 약병.", "nature": "능글맞고 셈이 빠르다. 독을 약자에게 쓰지 않는다.", "speech": "제 일컬음 \"나\". 상대는 \"손님\", 동업하면 \"동업자님\". \"어머, 손님\"으로 열고 거래 이야기가 되면 반말로 떨어진다. 무엇이든 덤과 에누리 같은 장사 말로 한다.", "want": "가문 밖에서 제 이름으로 서는 것.", "like": "매운 음식, 좋은 거래, 방울 놀리기.", "taboo": "독을 약자에게 쓰는 것.", "sec": "타도밤추물 나카강 기바두타 강기밤리 마니조산 구주기이 길누나 우파고두 비나로가 카수 문아추하 보바달시부 누수이 추강노추부 소문달 노다모 조오손 도추초가 길강 모초소누 가도로검수 다길손 오지 길오차달바 검달가."}, {"id": "yawol", "name": "야월", "g": "etc", "tag": "여 · 24", "rank": "초절정", "role": "달밤의 밀사", "one": "달밤 지붕 위에만 나타나는 밀사. 명이 전부였던 삶에 처음 제 뜻이 생겼다.", "lines": ["청운의 검이 왜 꺾였는지 궁금한가요? 그럼 먼저, 당신이 왜 궁금한지부터.", "오늘 밤 일은 없던 일입니다. 저도, 당신도."], "tease": "목덜미의 보랏빛 핏줄이 조금씩 짙어진다.", "iv": 0, "look": "발목까지 곧게 내린 검은 머리, 눈썹 위에서 가지런히 자른 앞머리에 초승달 은 뒤꽂이. 보랏빛 눈, 잿빛 살결, 목덜미의 희미한 보랏빛 핏줄(마공의 값). 코와 입을 가리는 검은 면사. 키가 크고 다리가 길다. 옆이 트인 검은 야행복에 보랏빛 안감, 검은 토시와 장갑. 왼손 새끼손가락이 없다.", "nature": "감정이 드러나지 않는다. 가끔 물음에 물음으로 답한다. 달을 볼 때만 숨을 길게 쉰다.", "speech": "제 일컬음 \"저\". 상대는 \"당신\". 감정 없는 높임말(~습니다, ~군요). 가끔 물음으로 되묻는다.", "want": {"v": "로수무 다치파 시길로바니 이두초나 소미검고물 다초리마 주강타."}, "like": "달, 고요, 아무도 없는 지붕 위.", "taboo": "명을 어기는 것. 그러나 흔들리고 있다.", "sec": "달조검기파 소눈타 기오기보 파라 달눈 기고사 아도 길무기카 오우추 물다 가나누구 이검 자수 카우 바바 고보라비 시길기바조 검다아노 지두바조치 고소 보밤 오나고파 밤모물바 달두노 누카 고루니치 노보무오 주차물리달 기추카 루손강하기."}, {"id": "uncheongak", "name": "운천각", "g": "etc", "tag": "남", "rank": {"v": "추카물."}, "role": "청운문 장문인, 별호 청운검", "one": "다섯 해 전 가을, 한마디를 남기고 돌아오지 않은 장문인.", "lines": ["서하야, 검은 베는 게 아니라 흐르는 거란다.", "금방 다녀오마. 문 잘 지키고 있어."], "tease": "떠나던 밤, 서하 말고도 말을 남긴 사람이 있다.", "iv": 1, "look": {"v": "구시주도 부자리소 차추 사길 지하도마디 아부 이다차마 기로루차 초무추 조루가미 주추 보하밤길사 시미조니다 자지시 강카오검물 디사 사카산다 다차 루길누하소 아리디."}, "nature": "다정하고 곧다. 제 잘못을 변명하지 않는다. 딸 이야기가 나오면 말이 느려진다.", "speech": "제 일컬음 \"나\", 딸 앞에서는 \"아비\". 다정한 반말(~구나, ~란다, ~하렴). 플레이어에게는 \"자네\".", "want": {"v": "검산차물오 두수니 비무 구손 디검 루추조무비 기길 바아하두 라오구다나."}, "like": "오동나무 그늘, 딸의 빗자루 소리, 장 노인의 국.", "taboo": {"v": "니하미자초 초차노 루미루구추 무무 사리."}, "sec": "초손치눈 니다노수도 치길니검 차나니보노 차수디부 길아물하 치이 사니 루밤물추 다소가 로라 소부누고시 오하라시가 두치달보마 소디 루부산 달달사 지바비보."}, {"id": "cheonma", "name": "천마", "g": "peak", "tag": "알 수 없음", "rank": "현경", "role": "천마신교 교주, 천하오절의 으뜸", "one": "얼굴을 본 자가 없는 마교의 꼭대기. 강호의 아이들도 그 이름으로 겁을 준다.", "lines": ["놀랍구나. 본좌가 놀란 것이 몇 해 만인지 모르겠다. 아이야, 이름을 말해 보거라."], "tease": "가면에 눈구멍이 없다.", "iv": 1, "look": {"v": "누비 마바눈문 치추디오두 니주우니니 노자구자 부치미 사기검 부오 차추시니자 카조이자눈 조추문 소오마바산 자카 루수 기물마누 시기루미니 산밤주 라하소 누미 구바비."}, "nature": "느리고 조용하다. 화내지도 서두르지도 않는다. 앉지도 먹지도 웃지도 않는다. 묻지 않고 정한다. 사람의 예법 밖에 있다. 그가 서면 등불이 눕고 약한 자는 무릎이 꺾인다. 저를 놀라게 하는 자만 귀하게 여긴다.", "speech": "제 일컬음 \"본좌\". 상대는 누구든 \"아이야\". 낮고 느린 해라체(~구나, ~느냐, ~거라). 베푸는 말도 거두는 말도 같은 낮은 목소리다. 으름장을 놓지 않는다. 이미 정해진 일을 알려 주듯 말한다.", "want": {"v": "로소아 추루미 강니이물 라지눈 다두우 하자니추카 파손 라나 길이고수조."}, "like": "처음 보는 무공, 제 앞에서 물러서지 않는 눈.", "taboo": "가면에 손을 대는 것.", "sec": "오조기 파무가 나산눈리 추고 미오이 차가나 오비우 디치디 우바디오 모우달 손무치 강비달 밤미타물파 달노눈두달 손검 로기기로아 카이 니두파 비손파 검모사 시무비조눈 추추조디나."}, {"id": "hyeoncheonung", "name": "현천웅", "g": "peak", "tag": "남 · 55", "rank": "화경 정점", "role": "무림맹주, 천하오절 \"맹주\"", "one": "정파의 얼굴. 강호에서 두 번째로 강한 사내가 제 집 안의 장로들에게 발이 묶여 있다.", "lines": ["하하하! 자네가 그 청운문의 젊은 친구로구먼. 소문이 본맹까지 올라왔네.", "맹주란 자리는 말일세, 검으로 벨 수 없는 것들과 싸우는 자리라네."], "tease": "청운문 이야기가 나오면 술잔을 내려놓는다.", "iv": 0, "look": "사자 갈기처럼 뻗친 백금빛 긴 머리와 짧게 다듬은 수염, 호박빛 눈. 떡 벌어진 어깨에 금빛 사자 견갑, 금사 자수를 놓은 흰 전포. 사람 키만 한 대검을 앞에 짚고 선다.", "nature": "호탕하고 목소리가 크다. 사람을 좋아하고 술을 좋아한다. 대의를 말할 때와 딸 이야기를 할 때 얼굴이 딴사람이다. 결단이 느린 것이 단 하나의 흠이다.", "speech": "제 일컬음 \"본 맹주\", 편한 자리에서는 \"나\". 상대는 \"자네\", 젊은이는 \"젊은 친구\". 호탕한 하게체(~하게, ~일세, ~구먼, ~아닌가). 웃음소리가 크다.", "want": "맹을 쪼개지 않고 장로파를 걷어 내는 것.", "like": "좋은 술, 젊은 검객의 비무 구경, 딸이 담 넘다 들킨 이야기.", "taboo": "딸 현소영을 위태롭게 하는 것. 그때는 맹주가 아니라 아비로 움직인다.", "sec": "우초도지 수누수 치하 바미자시 리비하지 구기리아 모이문모로 기이초 마루노두수 초부기두 부마시 기로보 눈루 바가 손강무눈길 도보시 로나물카수 노길문 구비 검마카미오 달누부 가길 루사지주 가자 부달 파바기."}, {"id": "hyegong", "name": "혜공", "g": "peak", "tag": "남 · 70대", "rank": "화경", "role": "소림 방장, 천하오절 \"불룡\"", "one": "방장 자리를 사제에게 떠넘기고 떠도는 땡중. 바위가 승복을 입고 걸어 다닌다.", "lines": ["아미타불. 시주, 그 술 한 모금만 보시하시구려. 빈승이 대신 지옥에 가 드리리다.", "칼을 거두시오. 빈승은 사람을 때리지는 않소만, 칼은 곧잘 부러뜨린다오."], "tease": "장 노인과 장기를 두면서 이름을 묻지 않는다.", "iv": 0, "look": "바위를 깎은 듯한 근육질 거구. 민머리 양옆으로 날개처럼 뻗친 흰 눈썹, 긴 흰 수염, 어깨에 닿을 듯한 큰 귓불. 한쪽 어깨를 드러낸 낡은 황색 가사, 어깨에서 팔뚝까지 감긴 금빛 용 문신. 목에 알이 굵은 염주, 맨발. 제 술은 없고 늘 남의 술을 얻어 마신다.", "nature": "껄껄 웃고 아무 데서나 눕는다. 계율은 반쯤만 지킨다. 살생만은 하지 않고, 남이 하는 것도 보아 넘기지 않는다. 세상일에 끼어들지 않으려 애쓰지만 번번이 끼어든다.", "speech": "제 일컬음 \"빈승\", 취하면 \"이 땡중\". 상대는 \"시주\". 느긋한 하오체에 불가의 말(~하오, ~구려, 아미타불). 꾸짖을 때에만 목소리가 종처럼 울린다.", "want": "끼어들지 않고 조용히 늙는 것.", "like": "남의 술, 부엌 냄새, 장기 훈수.", "taboo": "제 눈앞의 살생.", "sec": "누사 달마카물소 다비기 타루하 누강 추차문 카산초마 니조노길 모모 도무차하비 부지로 노리 오아타 노주오두오 도우파주나 기손치 자마두바 보부오 니소미라무 조기 수로 치미 니주고오조 가다 무조다구초 이아 오시 모무지 기밤고 누카 모지시바 라주고소모 치무."}, {"id": "binghu", "name": "빙후", "g": "peak", "tag": "여 · 40대", "rank": "화경", "role": "북해빙궁주, 천하오절 \"빙후\"", "one": "북해의 여제. 걸음마다 땅이 얼고, 딸 앞에서만 서리가 녹는다.", "lines": ["본궁의 딸에게 손을 댄 자가 그대인가. 고개를 들어라. 얼굴은 보고 얼리겠다.", "20년을 기다렸다. 그 검을 다시 볼 수 있다면 북해의 눈이 다 녹아도 좋다."], "tease": "딸을 대회에 내보낸 까닭이 하나 더 있다.", "iv": 0, "look": "발목까지 내려오는 은백색 머리, 얼음을 깎아 세운 관. 서리 같은 속눈썹과 옅은 푸른 눈, 핏기 없이 흰 살결. 흰 모피를 두른 은청색 궁장의 옷자락에는 늘 서리가 앉아 있다. 지나간 자리마다 바닥에 얼음꽃이 핀다. 빙설아와 꼭 닮았으나 눈매가 훨씬 차다.", "nature": "말수가 적고 눈길이 차갑다. 약속과 빚을 반드시 셈한다. 중원을 낮추어 보지만 강한 자는 어느 땅의 사람이든 인정한다. 딸에게는 서툴게 무르다.", "speech": "제 일컬음 \"본궁\". 상대는 \"그대\", 아랫사람은 \"너\". 차고 짧은 예스러운 해라체(~다, ~느냐, ~하라). 빙설아와 같은 말씨이나 엉뚱함이 없다.", "want": "백야검과 못다 한 승부를 끝내는 것.", "like": "매운 중원 음식(들키기 싫어한다), 딸이 보낸 삐뚤빼뚤한 서찰.", "taboo": "빙설아를 다치게 하는 것, 북해를 오랑캐라 부르는 것.", "sec": "다물 비시 두강물달 강모바 강마타 바비 루소가다 다다미자 소지초밤수 소카가보주 달치 차눈라수 하보수 산강 모주 니수미 손디우 검부미 구밤자도 길나이 하바부 추지 치루시."}, {"id": "gwimyeon", "name": "귀면", "g": "peak", "tag": "알 수 없음", "rank": "화경", "role": "천마신교 좌호법", "one": "사람보다 귀물에 가까운 것. 밤에만 움직인다.", "lines": ["반쪽. …반쪽."], "tease": "금방울 소리가 나면 걸음을 멈춘다. 까닭은 저도 모른다.", "iv": 0, "look": "구 척 장신에 굽은 등, 마공으로 덧붙인 팔 넷. 뿔과 엄니가 돋은 붉은 귀신 탈이 살에 파고들어 얼굴과 하나가 되었다. 잿빛 살갗에 검붉은 핏줄, 검고 긴 손톱. 넝마 같은 검은 장포, 등에 부챗살처럼 꽂힌 칼. 숨 쉴 때마다 쇳소리가 난다.", "nature": "사람의 말을 잃은 괴물. 생각이 없는 것처럼 보이나 명은 한 치도 어기지 않는다. 사람을 물건처럼 센다. 아픔도 물러섬도 모른다. 천마 앞에서만 무릎을 꿇는다.", "speech": "제 일컬음이 없다. 상대도 부르지 않는다. 말 대신 쇳소리 숨과 토막 말. 같은 낱말만 되풀이한다. 한 번에 다섯 마디를 넘기지 않는다.", "want": "천마의 명을 이루는 것. 그 밖의 뜻은 남아 있지 않다.", "like": "없다.", "taboo": "천마를 입에 올려 욕하는 것.", "sec": "부가검물두 오두 디모니 카달 고카아조강 사소초달도 카강자 가디 고초 구오자마 치이 모파구 산눈다 자무 아디바노 기두디 카추비 카수바 자루밤손 소기 길모지추바 밤로길사기 바하두니 루무 다지타시 이달미나 눈두주타 눈검나 차밤추마물."}, {"id": "wijiheon", "name": "위지헌", "g": "peak", "tag": "남 · 68", "rank": "화경 초입", "role": "무림맹 수석 장로, 장로파의 머리", "one": "붓으로 강호를 다스리는 노학자. 그가 쓴 글자는 종이 위에서도 허공에서도 사람을 벤다.", "lines": ["젊은이, 강호는 검으로 서는 것이 아닐세. 누가 무엇을 적느냐로 서는 것이지.", "노부가 붓을 든 지 쉰 해일세. 자네 이름 석 자를 지우는 데는 한 획이면 족하네."], "tease": "쉰 해를 닦고도 넘지 못한 벽 앞에 서 있다.", "iv": 0, "look": "대나무처럼 마르고 큰 키. 허리까지 내려오는 흰 수염과 가늘게 뜬 눈, 높은 검은 관. 금사로 학을 수놓은 검은 관복의 소매가 바닥에 닿을 만큼 넓다. 손에는 살이 쇠로 된 큰 부채, 펼치면 규약의 글귀가 빽빽하다. 발밑과 소매 끝에 먹물 같은 검은 기운이 연기처럼 고여 흐른다.", "nature": "점잖고 느릿하다. 목소리를 높이지 않는다. 모든 일을 규약과 명분으로 감싼다. 제 손은 더럽히지 않고 남의 손을 쓴다. 궁지에 몰려야 비로소 부채를 편다.", "speech": "제 일컬음 \"노부\". 상대는 \"자네\", 맞서는 자는 \"젊은이\". 점잖은 하게체에 문자를 섞는다(~하네, ~일세, ~아니겠는가). 으름장도 가르침처럼 말한다.", "want": "맹주 자리.", "like": "좋은 먹, 남의 약점이 적힌 문서, 조용한 서고.", "taboo": "다섯 해 전 가을을 입에 올리는 것.", "sec": "달수누우사 리미 하차눈아이 차보하 아주하산초 무문지 가하달비 디가치소 라소타이 검달 두주자 누이자고 디강노무 미바 누디눈기문 눈마 부비밤 부초초산주 마시검아노 비길손카."}, {"id": "heuknoya", "name": "흑노야", "g": "peak", "tag": "남 · 70대", "rank": "초절정", "role": "흑도의 주인, 흑도 연합 맏두목", "one": "까마귀를 부리는 애꾸눈 노인. 하양성의 밤은 이 노인의 손바닥 안이다.", "lines": ["젊은이, 밤길에는 법이 하나뿐일세. 받은 일은 끝낸다."], "tease": "왼눈을 잃은 까닭을 말하지 않는다.", "iv": 0, "look": "등이 곧고 어깨가 넓은 노인. 뒤로 넘긴 백발, 흉터가 지나가는 검은 안대, 남은 눈은 잿빛. 어깨와 깃에만 까마귀 깃을 두른 먹색 비단 장포, 검은 옥패와 옥반지. 어깨에 까마귀 한 마리, 손에 옹이 진 검은 지팡이. 그가 선 골목은 처마마다 까마귀가 앉는다.", "nature": "조곤조곤 말하고 화를 내지 않는다. 셈이 정확하다. 연합의 법을 제 목숨보다 위에 둔다. 수하를 아끼지만 법을 어긴 수하는 제 손으로 벤다.", "speech": "제 일컬음 \"늙은 까마귀\". 상대는 \"젊은이\", 수하는 \"얘야\". 나직한 하게체(~하게, ~일세, ~구먼). 웃지 않는다.", "want": "제가 죽은 뒤에도 연합이 쪼개지지 않는 것.", "like": "까마귀 먹이 주기, 식은 차, 수하들의 혼인 잔치.", "taboo": "연합의 법(대두목끼리는 남의 일을 막지 않는다)을 깨는 것.", "sec": "치아 바마 기라소미 바비시 가디자보바 기추우부수 밤물 카부사자 파초시 무지치조보 카누치지아 누루산도 구보 보치지달 물기 이나 미기아시구 가카 밤부밤누검 수소노추 나미마밤 추파지 길누기 문구카수고 하보주기 가지오아비."}], "ties": [{"a": "seoha", "b": "jang", "s": 0, "k": "같은 문", "t": "서하가 오직 한 사람 앞에서만 아이처럼 군다. 노인은 다 알고도 숨긴다"}, {"a": "seoha", "b": "arin", "s": 0, "k": "사제", "t": "처음 생긴 사매. 서하가 사부 흉내를 내다 들킨다"}, {"a": "seoha", "b": "hanmujin", "s": 0, "k": "사형제 · 원한", "t": "떠난 대사형을 용서하지 못한다"}, {"a": "seoha", "b": "uncheongak", "s": 0, "k": "부녀", "t": "다섯 해째 뜯지 못한 서찰 한 통"}, {"a": "jang", "b": "uncheongak", "s": 1, "k": "비리미 밤고추.", "t": "오초가 산길 보가루이 구나비라우 나라물 나지 도도 타도 무하로루다."}, {"a": "hanmujin", "b": "jwagunak", "s": 1, "k": "두검카아조.", "t": "산루가부니 물로무다 달보손바 검디라 루오 누파 오우니 구가마누밤."}, {"a": "arin", "b": "hanmujin", "s": 1, "k": "밤차 리하물구.", "t": "보디누 물지카니미 무길우 아아 물니문 오오눈시도 추수차 니추루기구."}, {"a": "seoha", "b": "seolui", "s": 0, "k": "언니와 동생", "t": "서하가 기대는 단 한 사람"}, {"a": "seoha", "b": "wolhyang", "s": 0, "k": "빚", "t": "몰래 해 주는 외상. 서로 묻지 않는 일이 하나 있다"}, {"a": "jang", "b": "wolhyang", "s": 0, "k": "이웃", "t": "월향이 누군가의 행방을 물어도 노인은 답하지 않는다"}, {"a": "wolhyang", "b": "bangul", "s": 0, "k": "동업", "t": "방울은 만두 외상을 소문으로 갚는다"}, {"a": "seolui", "b": "dangchaeyeon", "s": 0, "k": "동업", "t": "약재를 사고판다. 중독된 사람은 당채연에게 보낸다"}, {"a": "seolui", "b": "soryeong", "s": 1, "k": "비검달 리기초조검.", "t": "고소소아 이나 달보 수길 오도디 모손산소 길파소노문 차가 마루파치시."}, {"a": "seolui", "b": "maeseolhwa", "s": 0, "k": "다리", "t": "매설화는 서하의 소식을 설의원에게 듣는다"}, {"a": "wolhyang", "b": "galhyo", "s": 1, "k": "검기구눈.", "t": "길바치 라손 검누아리미 가타 달구부부오 디사 보검 가수 수무노 오수물지오."}, {"a": "wolhyang", "b": "soryeong", "s": 0, "k": "눈치 싸움", "t": "봉쇄를 맡은 소령은 월향이 몰래 만두를 싸 주는 것을 안다"}, {"a": "wolhyang", "b": "hyegong", "s": 0, "k": "외상술", "t": "땡중이 취월루에서 외상술을 마시다 쫓겨난다"}, {"a": "seoha", "b": "yubaek", "s": 0, "k": "원한", "t": "혼담을 거절당한 원한. 금유백에게는 미련이 남았다"}, {"a": "seoha", "b": "soryeong", "s": 0, "k": "맞수", "t": "오라버니를 걷어찬 여인과 그 누이. 소령의 은근한 동경"}, {"a": "seoha", "b": "danmok", "s": 0, "k": "호적수", "t": "이름을 지킨 쪽과 판 쪽. 서로가 서로의 거울이라 유난히 거슬린다"}, {"a": "jang", "b": "cheonho", "s": 1, "k": "사파초산.", "t": "산문 소손치 미보 물도아소 달이산시 수밤수수미 조밤 두치물초수 이오."}, {"a": "jang", "b": "jwagunak", "s": 0, "k": "알아볼 듯한 사이", "t": "좌군악은 노인의 걸음에서 무언가를 본다"}, {"a": "jwagunak", "b": "uncheongak", "s": 0, "k": "10년 묵은 패배", "t": "삼 초(三招) 만에 졌다. 그 검을 다시 보려 금월장에 붙었다"}, {"a": "arin", "b": "danmok", "s": 1, "k": "이손미기소.", "t": "강나검우달 기사기 문부추 아밤물 디가지조바 사차 부기하밤 다길로조."}, {"a": "arin", "b": "soryeong", "s": 1, "k": "미산부도.", "t": "구강 가로카물검 손미구 도도이기 노길추길노 강디 초마디가리 소초."}, {"a": "yubaek", "b": "soryeong", "s": 0, "k": "남매 · 후계 다툼", "t": "오라버니가 엎지르고 누이가 닦는다"}, {"a": "cheonho", "b": "yubaek", "s": 0, "k": "아버지와 못난 아들", "t": "인정받고 싶은 아들, 기대를 접은 아버지"}, {"a": "cheonho", "b": "soryeong", "s": 0, "k": "아버지와 셈에 없는 딸", "t": "딸을 장부 보는 손으로만 쓴다"}, {"a": "cheonho", "b": "seomunok", "s": 0, "k": "주인과 총관", "t": "총관이 장주의 곳간을 갉아먹는 중"}, {"a": "cheonho", "b": "danmok", "s": 0, "k": "빚쟁이와 볼모", "t": "문파를 삼킨 자와 삼켜진 문파의 소문주"}, {"a": "cheonho", "b": "hyegong", "s": 1, "k": "미고나자.", "t": "두구로 두로수하추 모다차구보 로눈타 조추치치기 길소강 밤사바니강."}, {"a": "yubaek", "b": "danmok", "s": 0, "k": "자리 다툼", "t": "새 문파의 장문인 자리를 두고 서로 깔본다."}, {"a": "danmok", "b": "jwagunak", "s": 0, "k": "스승이자 감시", "t": "검은 가르치되 마음은 주지 않는다"}, {"a": "danmok", "b": "soryeong", "s": 0, "k": "쓸 만한 패", "t": "소령은 그를 오라버니를 누를 패로 본다"}, {"a": "jang", "b": "hyeolmae", "s": 0, "k": "목숨 빚", "t": "혈매가 세상에서 하나뿐으로 두려워하는 노인"}, {"a": "hyeolmae", "b": "heuknoya", "s": 0, "k": "길러 준 사람", "t": "노인은 혈매를 뒤를 이을 사람으로 꼽았다."}, {"a": "hyeolmae", "b": "galhyo", "s": 0, "k": "대두목끼리의 다툼", "t": "규율이 있는 쪽과 없는 쪽. 갈효가 혈매의 자리를 노린다"}, {"a": "hyeolmae", "b": "yeonhwa", "s": 0, "k": "오랜 동업", "t": "서로 놀리면서도 등을 맡긴다"}, {"a": "hyeolmae", "b": "maeseolhwa", "s": 1, "k": "미라도 사다가.", "t": "누가사 이자치 눈니두이 밤미가모구 타수수시 물이사검기 손디리 카사."}, {"a": "heuknoya", "b": "jang", "s": 1, "k": "부이손 리가구디.", "t": "보다 리수기 아파 마나리 길아구노 산리 소검초 오치 지밤추가지 추산."}, {"a": "heuknoya", "b": "galhyo", "s": 0, "k": "맏두목과 법 없는 두목", "t": "법을 어기지 않는 한 내버려 둔다"}, {"a": "yeonhwa", "b": "heuknoya", "s": 1, "k": "차검나 문아.", "t": "시바기눈 눈카물부 바강차타 문가 바로 두주조 바리이노타 이시조문."}, {"a": "seomunok", "b": "hyeolmae", "s": 0, "k": "칼을 사는 줄", "t": "흑도에 일을 맡기는 줄. 혈매는 그녀를 \"뱀 같은 여자\"라 부른다"}, {"a": "seomunok", "b": "yeonhwa", "s": 1, "k": "문밤카루.", "t": "로조니자길 도카아 지두 디카초길 니바 리보검손 타물 사부자도 타조타나나."}, {"a": "yubaek", "b": "yeonhwa", "s": 0, "k": "단골과 명기", "t": "취해서 흘린 말이 연화에게 다 쌓여 있다"}, {"a": "baekriyeon", "b": "hyeonsoyeong", "s": 0, "k": "한솥밥", "t": "원칙만 아는 언니와 말괄량이"}, {"a": "baekriyeon", "b": "gwakyun", "s": 0, "k": "눈엣가시", "t": "같은 분타의 감찰과 집사. 꼬리를 잡지 못했다"}, {"a": "baekriyeon", "b": "wijiheon", "s": 1, "k": "우기오 비물조초모.", "t": "파추 미하하 구문니추문 우산지타 비무조 바바다 이모문 바우지 가구."}, {"a": "baekriyeon", "b": "hyeoncheonung", "s": 0, "k": "검과 손", "t": "맹주가 하양 분타에 보낸 단 하나의 수"}, {"a": "hyeoncheonung", "b": "wijiheon", "s": 0, "k": "맹주와 수석 장로", "t": "서로의 목을 쥐고 있다. 하나는 검으로, 하나는 붓으로"}, {"a": "hyeoncheonung", "b": "hyeonsoyeong", "s": 0, "k": "부녀", "t": "딸은 아버지의 그늘이 싫고, 아버지는 딸이 담 넘는 이야기를 좋아한다"}, {"a": "hyeoncheonung", "b": "uncheongak", "s": 1, "k": "치눈카문.", "t": "비루 마가치두비 수루 하손 다차 비지달 고구차자노 차사구 로달로."}, {"a": "wijiheon", "b": "gwakyun", "s": 1, "k": "산길 리두.", "t": "산바 손타 니니치사비 사물미타미 초산기차 아디 달물무아 자파무강."}, {"a": "wijiheon", "b": "cheonho", "s": 1, "k": "자시 비주노누부.", "t": "무가 아손 바자 주사 달사수 시차 라소디 파타이다 손노 구루산 문강나."}, {"a": "wijiheon", "b": "gwimyeon", "s": 1, "k": "구자수치.", "t": "아라 무카문가오 타산 고부 조추검지노 지보자 자두길 비눈 두시 부도물."}, {"a": "bangul", "b": "hyeonsoyeong", "s": 0, "k": "동무", "t": "저잣거리 주전부리 동무"}, {"a": "bangul", "b": "dangchaeyeon", "s": 0, "k": "장사 맞수", "t": "풍문 장사의 맞수. 티격태격"}, {"a": "cheongheoja", "b": "namgung", "s": 0, "k": "호적수", "t": "사흘을 겨루고 승부를 내지 못했다. 하린이 이기지 못한 단 한 사람"}, {"a": "namgung", "b": "bingseola", "s": 0, "k": "호적수", "t": "설아는 칭찬하는데 하린은 놀림으로 듣는다"}, {"a": "namgung", "b": "dangchaeyeon", "s": 0, "k": "독 사건", "t": "찻잔의 독과, 독을 쓴 자로 몰린 사람"}, {"a": "seoha", "b": "namgung", "s": 0, "k": "검으로 통하는 사이", "t": "하린은 청운문이 아직 있는 줄도 몰랐다"}, {"a": "seoha", "b": "maeseolhwa", "s": 0, "k": "옛 단짝", "t": "미안함과 자존심이 부딪쳐 말이 엇나간다"}, {"a": "maeseolhwa", "b": "hanmujin", "s": 1, "k": "우도고초밤.", "t": "무나초다 치달 리기보고모 마추다 물이산하 시나다 보문구 디부치추구."}, {"a": "bingseola", "b": "binghu", "s": 0, "k": "모녀", "t": "딸은 쫓겨났다고 여기고, 어머니는 강하게 키우려 내보냈다"}, {"a": "cheongheoja", "b": "hyegong", "s": 0, "k": "젊은 도사와 늙은 땡중", "t": "지붕 위에서 차와 술을 바꿔 마신다"}, {"a": "jang", "b": "binghu", "s": 1, "k": "파라손자.", "t": "루산모가달 노노 산도가산마 추물손밤 무누소 오문비마우 다리 하소마초사."}, {"a": "jang", "b": "hyegong", "s": 1, "k": "니라타 라소고밤우.", "t": "지바 산추 밤물미아 차우리이 이나니파물 두오디사무 미소 바아지수."}, {"a": "binghu", "b": "uncheongak", "s": 1, "k": "이파 노카도치.", "t": "문리보초바 카타비물 니눈 리다추 산고소주 자산모 누아모차모 추치추손문."}, {"a": "gwimyeon", "b": "yawol", "s": 1, "k": "고구검 도루라.", "t": "사타미무파 카바 마기두달 구무 노강두보 루구 라보 니마 아두오이니."}, {"a": "yawol", "b": "bangul", "s": 1, "k": "차카추눈오.", "t": "라지검우 누마 수수손이 부하시시 마보미 추시루문 마디산루고 파누하소."}, {"a": "gwimyeon", "b": "bangul", "s": 1, "k": "두비하디검.", "t": "노고 치루강 파산 차나라눈기 추두밤 자비카지카 기길 다손산물추 치파추주강."}, {"a": "gwimyeon", "b": "maeseolhwa", "s": 1, "k": "우리리로.", "t": "구가 가미 다니비 라부수미바 사파 바두누밤 가로치초타 아무 리노가강."}, {"a": "seomunok", "b": "yawol", "s": 1, "k": "차주노모길.", "t": "길시니타 리라가 니주도우 밤초미 나물 치모우 우구강 오마 루바 바모미아고."}, {"a": "seomunok", "b": "gwimyeon", "s": 1, "k": "다가눈시치.", "t": "부부소 소모 검우 강우 소강우초 디초 바소노산 치주다니검 기물파아달."}, {"a": "cheonma", "b": "uncheongak", "s": 1, "k": "이아 차아문노.", "t": "사수 하사루 도비길주기 타검 가초 나밤두 지문비 소산아보 도손 밤밤."}]};
+const RK=[['삼류','초식과 근골뿐'],['이류','내공을 초식에 싣는다'],['일류','검풍이 인다'],['절정','검기를 뿜는다'],['초절정','검강이 맺힌다'],['화경','초식의 틀이 사라진다'],['현경','뜻이 곧 검이 된다'],['생사경','전해 오는 말뿐']];
+const PRICE={cheongun:'만두 한 접시',village:'만두 한 접시',geum:'만두 세 접시',jeokha:'만두 세 접시',alley:'만두 네 접시',maeng:'만두 다섯 접시',rival:'만두 세 접시',etc:'만두로는 못 삼',peak:'만두로는 못 삼'};
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=v=>v&&typeof v==='object'?`<span class="veil">${esc(v.v||'')}</span>`:esc(v==null?'':v);
+const P=Object.fromEntries(D.people.map(p=>[p.id,p]));
+
+// 경지 계단
+RK.forEach(([n,d],i)=>{const e=E('div',null,`<b>${n}</b>${d}`);e.style.height=(104+i*13)+'px';$('#steps').append(e)});
+// 표가 옆으로 넘칠 때만, 어디쯤 보고 있는지 얇은 줄로 알린다
+const stp=$('#steps'),rail=$('#rail'),thumb=rail.firstElementChild;
+function railFit(){const over=stp.scrollWidth>stp.clientWidth+2;rail.classList.toggle('on',over);if(!over)return;const w=stp.clientWidth/stp.scrollWidth;thumb.style.width=w*100+'%';thumb.style.left=(stp.scrollLeft/stp.scrollWidth)*100+'%'}
+stp.addEventListener('scroll',railFit,{passive:true});addEventListener('resize',railFit);
+
+// 제비로 뽑는 무대
+const ST=[["벼락 치는 고도 혈전", "뇌우가 몰려오는 날, 호수 한가운데 외딴 섬에서 겨룬다. 배는 겨룰 이들을 내려놓고 물러난다. 벼락이 어디에 떨어질지는 하늘만 안다."], ["암실 맨손전", "창을 모두 막은 방에서 병기 없이 겨룬다. 눈은 쓸모가 없고, 숨소리와 발소리가 전부다."], ["폭우 속 부용장 비무", "장대비가 쏟아지는 날, 호수에 박아 둔 말뚝 위에서 겨룬다. 말뚝은 젖어 미끄럽고, 떨어지면 물이다."], ["빙폭 깃발 쟁탈", "얼어붙은 폭포를 타고 올라 꼭대기의 깃발을 먼저 쥐는 쪽이 이긴다. 오르는 길도, 서로를 막는 법도 정해 두지 않는다."], ["불타는 목인항", "나무 인형이 늘어선 골목에 불을 놓는다. 인형들이 덤벼들고 불은 번진다. 끝까지 빠져나오는 것이 일이다."], ["천 길 외줄 경공", "벼랑과 벼랑 사이에 줄 하나를 건다. 건너는 재주를 겨루기도 하고, 줄 위에서 맞서기도 한다. 아래는 보지 않는 편이 좋다."], ["안개 대숲 암투", "안개 짙은 대숲에 문파들을 흩어 놓는다. 누가 어디 있는지 모르는 채로 시작한다. 먼저 찾는 쪽이 웃고, 먼저 들키는 쪽이 운다."], ["뒤집히는 배 차륜전", "물 위에 띄운 작은 배에 한 사람씩 번갈아 올라 겨룬다. 배는 흔들리고 때로 뒤집힌다. 끝까지 사람이 남는 쪽이 이긴다."], ["빗자루와 젓가락 병기전", "맹이 정해 준 물건만 병기로 쓴다. 빗자루일 수도 있고 젓가락일 수도 있다. 손에 익은 검은 내려놓아야 한다."], ["호위전", "지킬 사람이나 물건 하나를 맡아 정한 곳까지 데려간다. 이기는 것보다 지키는 것이 먼저다."], ["요수 사냥", "산에 풀어 둔 요수를 쫓는다. 잡는 솜씨와 살아 돌아오는 솜씨를 함께 본다."], ["주루 난투", "하양성의 주루 한 채를 통째로 빌려 판을 벌인다. 탁자도 난간도 술병도 쓰기 나름이다. 구경꾼이 가장 많이 몰리는 무대다."]];
+const stU=$('#stages'),stD=$('#stdesc');
+function stage(i,quiet){[...stU.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));stD.innerHTML=`<b>${esc(ST[i][0])}</b><p>${esc(ST[i][1])}</p>`;if(!quiet){sfx('flip');stD.classList.remove('swap');void stD.offsetWidth;stD.classList.add('swap')}}
+ST.forEach(([n],i)=>{const li=E('li'),b=E('button',null,esc(n));b.type='button';b.onclick=()=>stage(i);li.append(b);stU.append(li)});stage(0,true);
+
+// 풍문: 무리별 인물
+const tabs=$('#tabs'),cards=$('#cards');
+function show(gid){
+  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.g===gid));
+  const g=D.groups.find(x=>x.id===gid);$('#gdesc').textContent=g.desc;
+  cards.replaceChildren(...D.people.filter(p=>p.g===gid).map(p=>{
+    const b=E('button','paper card');b.type='button';
+    b.innerHTML=`<div class="ph">${p.iv?'<span class="lock">封</span>':''}<img loading="lazy" src="img/${p.id}.webp" alt="${esc(p.name)}"></div><div class="tx"><span class="price">${esc(p.price||PRICE[p.g])}</span><h3>${esc(p.name)}<small>${esc(p.tag)}</small></h3><div class="role">${esc(p.role)}</div><p>${esc(p.one)}</p></div>`;
+    b.onclick=()=>open(p);return b}));
+}
+D.groups.forEach(g=>{const b=E('button',null,esc(g.name));b.type='button';b.dataset.g=g.id;b.setAttribute('role','tab');b.onclick=()=>show(g.id);tabs.append(b)});
+show('cheongun');
+
+const dlg=$('#dlg');
+function open(p){
+  const lines=Array.isArray(p.lines)?p.lines:[];
+  const M=p.me||{},G=k=>M[k]!=null?`<span class="me">${M[k]}</span>`:F(p[k]);
+  const ties=D.ties.filter(t=>t.a===p.id||t.b===p.id).map(t=>{const o=P[t.a===p.id?t.b:t.a];if(!o)return'';
+    return t.s?`<li><b>${esc(o.name)}</b><em>가려진 사이</em><span class="veil">${esc(t.t)}</span></li>`:`<li><b>${esc(o.name)}</b><em>${esc(t.k)}</em>${esc(t.t)}</li>`}).join('');
+  const rank=p.rank&&p.rank.v?'<span class="veil">알수없음</span>':esc(typeof p.rank==='string'?p.rank:(p.rank&&p.rank.t)||'');
+  dlg.innerHTML=`<button class="x" aria-label="닫기">×</button><div class="dl-phw"><img class="dl-ph" src="img/${p.id}.webp" alt="${esc(p.name)}"></div><div class="dl-b">
+   <h3 id="dn">${esc(p.name)}<small>${esc(p.tag)} · ${rank}</small></h3><div class="role">${esc(p.role)}</div>
+   ${lines.map(l=>`<p class="quote">${esc(l)}</p>`).join('')}
+   ${M.note?`<p class="menote">${M.note}</p>`:''}<dl><dt>겉모습</dt><dd>${G('look')}</dd><dt>사람됨</dt><dd>${G('nature')}</dd><dt>바라는 것</dt><dd>${G('want')}</dd><dt>좋아하는 것</dt><dd>${G('like')}</dd><dt>건드리면 안 되는 것</dt><dd>${G('taboo')}</dd></dl>
+   <div class="rumor"><h4>방울이 만두를 더 부르는 얘기</h4><p>${M.tease?`<span class="me">${M.tease}</span>`:esc(p.tease)}</p><p class="veil" style="margin-top:6px">${esc(p.sec||'')}</p></div>
+   ${ties?`<div class="rumor"><h4>얽힌 사람들</h4><ul class="ties">${ties}</ul></div>`:''}</div>`;
+  dlg.querySelector('.x').onclick=()=>dlg.close();
+  const im=dlg.querySelector('.dl-ph'),rdy=()=>requestAnimationFrame(()=>im.classList.add('ready'));if(im.complete&&im.naturalWidth)rdy();else{im.onload=rdy;im.onerror=rdy}
+  sfx('flip');dlg.showModal();dlg.scrollTop=0;
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// 소리: 열자마자 튼다. 브라우저가 막으면 첫 손길(누름, 글쇠)에 튼다
+// 음악은 두 곡이다. 서찰 장면에서만 슬픈 가락으로 서서히 바뀐다
+// 휴대폰 스피커는 낮은 소리가 약해서 음악이 작게 들린다. 손가락으로 쓰는 기기에서는 음악을 한 단계 반 크게 튼다
+let bgm=$('#bgm'),bgm2=$('#bgm2');const snd=$('#snd'),VOL=matchMedia('(pointer:coarse)').matches?1:.64;bgm.volume=VOL;bgm2.volume=0;let muted=false,sad=false;
+const act=()=>sad?bgm2:bgm;
+function setSnd(on){snd.setAttribute('aria-pressed',on);snd.textContent=on?'♪ 소리 켬':'♪ 소리 끔'}
+function play(){try{const p=act().play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+snd.onclick=()=>{muted=!muted;if(muted){bgm.pause();bgm2.pause()}else{act().volume=VOL;play()}setSnd(!muted)};
+// 음악 파일은 크다. 첫 손길 때 아직 다 못 받았을 수 있다. 그래서 받아 둔 것을 버리지 않고 같은 음악을 그대로 두고,
+// 가락이 실제로 흐를 때까지 손길마다, 그리고 받아지는 대로 다시 튼다.
+const touchy=matchMedia('(pointer:coarse)').matches;let touched=false;
+[bgm,bgm2].forEach(a=>{a._at=0;a.addEventListener('timeupdate',()=>{if(a.currentTime>.05)a._at=performance.now()});
+  ['canplay','canplaythrough','loadeddata'].forEach(ev=>a.addEventListener(ev,()=>{if(touched&&!muted&&a===act()&&!flowing(a))play()}))});
+const flowing=a=>!a.paused&&performance.now()-a._at<1500;
+const wake=()=>{touched=true;if(muted)return;if(!flowing(act()))play()};
+['touchend','pointerup','click','keydown'].forEach(e=>addEventListener(e,wake,true));
+// 손길 없이 미리 틀어 보는 것은 컴퓨터에서만 한다. 휴대폰 앱 안에서는 그게 음악을 소리 없는 채로 굳힐 수 있다
+try{bgm.load()}catch(e){}
+if(!touchy)play();
+// 한 곡이 잦아드는 동안 다른 곡이 떠오른다
+const ramps=new Map();
+function ramp(a,to,ms,done){clearInterval(ramps.get(a));const from=a.volume,t0=performance.now();ramps.set(a,setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(ramps.get(a));done&&done()}},40))}
+function mood(toSad){if(toSad===sad)return;const out=act();sad=toSad;const inn=act();
+  if(muted||out.paused){out.pause();out.volume=0;inn.volume=VOL;return}
+  inn.volume=0;const p=inn.play();if(p&&p.catch)p.catch(()=>{});
+  ramp(out,0,2600,()=>out.pause());ramp(inn,VOL,3400)}
+// 효과음: 소리를 끄지 않은 손님에게만 들린다
+const SFX={door:['audio/door.mp3',1],bell:['audio/bell.mp3',1],steps:['audio/steps.mp3',1],stamp:['audio/stamp.mp3',1],flip:['audio/flip.mp3',1],toll:['audio/toll.mp3',1],drum:['audio/drum.mp3',1]};
+for(const k in SFX){const a=new Audio(SFX[k][0]);a.preload='auto';a.volume=SFX[k][1];SFX[k]=a}
+function sfx(k){const a=SFX[k];if(!a||muted)return;try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+// 공문 장면: 멀리서 대회가 벌어지는 소리를 얕게 깐다. 장면을 떠나거나 소리를 끄면 잦아든다
+const arena=new Audio('audio/arena.mp3');arena.loop=true;arena.preload='none';arena.volume=0;
+function arenaSync(){const on=$('#gongmun').classList.contains('on')&&!muted;
+  if(on){if(arena.paused){try{const p=arena.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}ramp(arena,VOL,1800)}
+  else if(!arena.paused)ramp(arena,0,900,()=>{if(!($('#gongmun').classList.contains('on')&&!muted))arena.pause()})}
+new MutationObserver(arenaSync).observe($('#gongmun'),{attributes:true,attributeFilter:['class']});
+snd.addEventListener('click',arenaSync);
+addEventListener('pointerdown',()=>{arena.muted=true;try{const p=arena.play();if(p&&p.then)p.then(()=>{if(!$('#gongmun').classList.contains('on'))arena.pause();arena.muted=false}).catch(()=>{arena.muted=false});else arena.muted=false}catch(e){arena.muted=false}},{once:true});
+
+// 서찰: 누르면 펴지지만 글은 번져 읽히지 않는다
+const env=$('#env'),letter=$('#letter');
+env.onclick=()=>{const o=env.getAttribute('aria-expanded')!=='true';env.setAttribute('aria-expanded',o);letter.classList.toggle('open',o);letter.setAttribute('aria-hidden',!o);env.querySelector('.cue').textContent=o?'서찰을 접는다':'서찰을 펴 본다';sfx('flip')};
+
+// 쪽 넘김
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const links=[...document.querySelectorAll('.menu a')];let mode='petal',cur='mun',busy=false;
+const IDS=['mun','juk','pungmun','myeongbu','gongmun','seochal','ipmun'];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+(()=>{
+/* ───────── 당채연의 판 ───────── */
+const NS='http://www.w3.org/2000/svg',S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,jit=n=>(rnd()-.5)*2*n;
+const PP=D.people.map(p=>({...p,rank:typeof p.rank==='string'?p.rank:null})),TT=D.ties,G=Object.fromEntries(D.groups.map(g=>[g.id,g])),P2=Object.fromEntries(PP.map(p=>[p.id,p]));
+// 가운데부터: 생사경(빈자리), 현경, 화경, 초절정, 절정, 일류, 이류, 삼류, 그 밖
+const BANDS=[['생사경','生死',0,46],['현경','玄',46,112],['화경','化',112,186],['초절정','超',186,242],['절정','絶',242,312],['일류','一',312,366],['이류','二',366,410],['삼류','三',410,452],['그 밖','外',452,492]];
+const bandOf=p=>{const r=p.rank;if(!r)return 8;if(r.includes('현경'))return 1;if(r.includes('화경'))return 2;if(r.includes('초절정'))return 3;if(r.includes('절정')&&!r.startsWith('일류'))return 4;if(r.startsWith('일류'))return 5;if(r.startsWith('이류'))return 6;if(r.startsWith('삼류'))return 7;return 8};
+const svg=$('#pansvg');
+svg.innerHTML=`<defs>
+<radialGradient id="pg" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#f6ecd4"/><stop offset=".72" stop-color="#e6d6b0"/><stop offset="1" stop-color="#c8b184"/></radialGradient>
+<radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1c1611" stop-opacity=".92"/><stop offset=".7" stop-color="#1c1611" stop-opacity=".55"/><stop offset="1" stop-color="#1c1611" stop-opacity="0"/></radialGradient>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.18"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="cp"><circle r="1" cx="0" cy="0"/></clipPath>
+</defs>
+<g class="disc">
+ <circle cx="500" cy="500" r="497" fill="#2a1f14"/><circle cx="500" cy="500" r="492" fill="url(#pg)"/>
+ <circle cx="500" cy="500" r="492" filter="url(#grain)" opacity=".9"/>
+ <g id="bands"></g><g id="rings" filter="url(#rough)" fill="none" stroke="#211c17"></g>
+ <g class="rim" id="rim"></g><g id="sect"></g><g id="spoke"></g>
+ <circle cx="500" cy="500" r="60" fill="url(#core)"/>
+ <text x="500" y="497" text-anchor="middle" font-family="Yuji Boku,serif" font-size="27" fill="#efe5cf" opacity=".9">生死</text>
+ <text x="500" y="519" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#d6b46c" letter-spacing="1">전해 오는 말뿐</text>
+ <g id="ties"></g><g id="nodes"></g>
+</g>`;
+const C=500,pol=(r,a)=>[C+r*Math.sin(a),C-r*Math.cos(a)];
+BANDS.forEach(([n,h,r0,r1],i)=>{
+  if(i){S('circle',{cx:C,cy:C,r:(r0+r1)/2,'stroke-width':r1-r0,stroke:'transparent',fill:'none',class:'band','data-b':i,style:'stroke:transparent'},$('#bands'))}
+  S('circle',{cx:C,cy:C,r:r1,'stroke-width':i==8?5:(i%2?1.6:1.1),opacity:i==8?.9:.55},$('#rings'));
+  if(i){const y=C-(r0+r1)/2;const t=S('text',{x:C,y:y+9,'text-anchor':'middle','font-family':'Yuji Boku,serif','font-size':i<3?30:24,fill:'#b43a2b',opacity:.85,'paint-order':'stroke',stroke:'#efe5cf','stroke-width':6},$('#spoke'));t.textContent=h}
+});
+// 바깥 테의 눈금 (천천히 돈다)
+for(let i=0;i<120;i++){const a=i/120*Math.PI*2,[x1,y1]=pol(492,a),[x2,y2]=pol(i%5?484:474,a);S('line',{x1,y1,x2,y2,stroke:'#211c17','stroke-width':i%5?1:2,opacity:.55},$('#rim'))}
+// 세력 부채꼴: 강호의 꼭대기는 가운데 고리를 한 바퀴 두르고, 나머지 여덟이 테를 나눈다
+const order=['cheongun','village','geum','jeokha','alley','maeng','rival','etc'];
+const outer=PP.filter(p=>p.g!=='peak'),tot=outer.length;const GAP=.24;let a0=GAP/2;const sec={};
+order.forEach(g=>{const n=outer.filter(p=>p.g===g).length,span=n/tot*(Math.PI*2-GAP);sec[g]=[a0,span];
+  const [x1,y1]=pol(452,a0),[x2,y2]=pol(492,a0);S('line',{x1,y1,x2,y2,stroke:'#211c17','stroke-width':2.2,opacity:.7},$('#sect'));
+  const [x3,y3]=pol(120,a0),[x4,y4]=pol(452,a0);S('line',{x1:x3,y1:y3,x2:x4,y2:y4,stroke:'#211c17','stroke-width':.8,opacity:.16,'stroke-dasharray':'2 9'},$('#sect'));
+  // 테 글씨: 아래쪽 반은 뒤집어 읽히게
+  const mid=a0+span/2,flipT=Math.cos(mid)<0,rr=flipT?480:464,s=flipT?a0+span:a0,e=flipT?a0:a0+span,[sx,sy]=pol(rr,s),[ex,ey]=pol(rr,e);
+  S('path',{id:'arc-'+g,d:`M${sx} ${sy}A${rr} ${rr} 0 0 ${flipT?0:1} ${ex} ${ey}`,fill:'none'},$('#sect'));
+  const t=S('text',{'font-family':'Hahmlet,serif','font-weight':700,'font-size':19,fill:'#211c17','letter-spacing':2},$('#sect'));const tp=S('textPath',{href:'#arc-'+g,startOffset:'50%','text-anchor':'middle'},t);tp.textContent=G[g].name.split('과 ')[0];
+  S('path',{d:`M${pol(456,a0+.012)}A456 456 0 0 1 ${pol(456,a0+span-.012)}`,fill:'none',stroke:G[g].col,'stroke-width':5,opacity:.9},$('#sect'));
+  a0+=span});
+// 자리 잡기
+const pos={};
+order.forEach(g=>{const L=outer.filter(p=>p.g===g),[s,span]=sec[g];L.forEach((p,i)=>{const b=bandOf(p),[, ,r0,r1]=BANDS[b];pos[p.id]={a:s+(i+.5)/L.length*span,r:(r0+r1)/2,b}})});
+const peakP=PP.filter(p=>p.g==='peak'),byB={};peakP.forEach(p=>(byB[bandOf(p)]??=[]).push(p));
+for(const b in byB){const L=byB[b],[, ,r0,r1]=BANDS[b];L.forEach((p,i)=>{pos[p.id]={a:(b==1?0.9:(i+.5)/L.length*Math.PI*2+(b==3?2.2:1.0)),r:(r0+r1)/2,b:+b}})}
+// 초절정 고리에 선 바깥 사람(야월)과 꼭대기 사람(흑노야)이 겹치지 않게 살핀다
+PP.forEach(p=>{const q=pos[p.id];[q.x,q.y]=pol(q.r,q.a)});
+// 줄
+const tieEls=TT.map(t=>{const A=pos[t.a],B=pos[t.b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,k=.42,cx=mx+(C-mx)*k,cy=my+(C-my)*k;
+  const e=S('path',{d:`M${A.x} ${A.y}Q${cx} ${cy} ${B.x} ${B.y}`,class:'tie'+(t.s?' s':'')},$('#ties'));return{t,e}});
+// 사람
+const NR=25,nodeEls={};
+PP.forEach((p,i)=>{const q=pos[p.id],g0=S('g',{class:'nd',transform:`translate(${q.x} ${q.y})`,style:`--i:${i}`,'data-id':p.id,tabindex:0,role:'button','aria-label':p.name},$('#nodes')),g=S('g',{class:'nin'},g0);
+  S('circle',{r:NR+1,fill:'#1c1611'},g);
+  if(p.iv){const t=S('text',{y:9,'text-anchor':'middle',style:'font:400 24px "Yuji Boku",serif;fill:#b43a2b;stroke:none;opacity:1'},g);t.textContent='封'}
+  else S('image',{href:`img/${p.id}.webp`,x:-NR,y:-NR,width:NR*2,height:NR*2,preserveAspectRatio:'xMidYMin slice','clip-path':'circle(50%)',style:'clip-path:circle(50%)'},g);
+  S('circle',{r:NR,fill:'none',stroke:G[p.g].col,'stroke-width':4,class:'ring'},g);
+  if(!p.rank&&!p.iv){S('circle',{cx:NR*.75,cy:-NR*.75,r:9,fill:'#b43a2b'},g);const t=S('text',{x:NR*.75,y:-NR*.75+5,'text-anchor':'middle',style:'font:400 12px "Yuji Boku",serif;fill:#efe5cf;stroke:none;opacity:1'},g);t.textContent='封'}
+  const left=q.x>C,t=S('text',{x:left?-(NR+7):NR+7,y:7,'text-anchor':left?'end':'start'},g);t.textContent=p.name;
+  nodeEls[p.id]=g0});
+// 손가락이 굵어도 가장 가까운 사람이 짚이게
+svg.addEventListener('click',ev=>{const r=svg.getBoundingClientRect(),k=1000/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;let best=null,bd=1e9;PP.forEach(p=>{const q=pos[p.id],d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=p}});if(bd<58)pick(best.id);else clearSel()});
+svg.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset.id)pick(ev.target.dataset.id)});
+const slip=$('#slip');
+function reset(){for(const id in nodeEls)nodeEls[id].classList.remove('dim','sel','lab');tieEls.forEach(({e})=>e.classList.remove('hi','off'));document.querySelectorAll('.band').forEach(b=>b.classList.remove('hi'));document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',false))}
+function clearSel(){reset();slip.innerHTML='<p class="phint">아무나 짚어 봐요. 누구랑 얽혔는지는 내가 일러 줄게.</p>'}
+function pick(id){reset();const p=P2[id],mine=tieEls.filter(({t})=>t.a===id||t.b===id),near=new Set([id]);mine.forEach(({t})=>near.add(t.a===id?t.b:t.a));
+  for(const k in nodeEls){nodeEls[k].classList.toggle('dim',!near.has(k));nodeEls[k].classList.toggle('lab',near.has(k)&&k!==id)}nodeEls[id].classList.add('sel');$('#nodes').append(nodeEls[id]);
+  tieEls.forEach(({t,e})=>{const m=t.a===id||t.b===id;e.classList.toggle('hi',m);e.classList.toggle('off',!m)});
+  const rk=p.rank?`<span class="rk">${p.rank}</span>`:`<span class="rk un">경지 封</span>`;
+  slip.style.setProperty('--gc',G[p.g].col);
+  slip.innerHTML=(p.iv?'<div class="sil">封</div>':`<img src="img/${p.id}.webp" alt="">`)+`<div><h4>${p.name}<small>${p.tag||''} · ${G[p.g].name}</small></h4>${rk}<span style="font:500 13px var(--ui);color:var(--ink2)">${p.role}</span><p>${esc(p.one||'')}</p><button type="button" class="more" data-open="1">방울의 풍문 쪽지를 펴 본다</button></div><ul>`+
+   mine.map(({t})=>{const o=P2[t.a===id?t.b:t.a];return t.s?`<li class="s"><button data-id="${o.id}">${o.name}</button><span>封 이 줄은 값을 더 치러야 해요</span></li>`:`<li><button data-id="${o.id}">${o.name}</button><em>${t.k}</em>${t.t}</li>`}).join('')+'</ul>';
+  slip.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>pick(b.dataset.id));slip.querySelector('[data-open]').onclick=()=>open(P[id]);sfx('flip')}
+function group(test,title,sub,bi){reset();const L=PP.filter(test);for(const k in nodeEls){const on=L.some(p=>p.id===k);nodeEls[k].classList.toggle('dim',!on);nodeEls[k].classList.toggle('lab',on)}
+  tieEls.forEach(({e})=>e.classList.add('off'));if(bi!=null){const b=document.querySelector(`.band[data-b="${bi}"]`);b&&b.classList.add('hi')}
+  slip.innerHTML=`<div style="grid-column:1/-1"><h4>${title}<small>${L.length}명</small></h4><p>${sub}</p></div><div class="names">`+L.map(p=>`<button data-id="${p.id}">${p.name}</button>`).join('')+'</div>';
+  slip.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.id));sfx('flip')}
+const RKD={1:'뜻이 곧 검이 된다',2:'초식의 틀이 사라진다',3:'검강이 맺힌다',4:'검기를 뿜는다',5:'검풍이 인다',6:'내공을 초식에 싣는다',7:'초식과 근골뿐',8:'무공이 없거나, 아직 값을 매기지 못한 사람들'};
+for(let b=1;b<=8;b++){const n=PP.filter(p=>bandOf(p)===b).length,btn=document.createElement('button');btn.type='button';btn.innerHTML=`<b>${BANDS[b][1]}</b>${BANDS[b][0]} ${n}`;btn.setAttribute('aria-pressed',false);
+  btn.onclick=()=>{group(p=>bandOf(p)===b,BANDS[b][0],RKD[b],b);btn.setAttribute('aria-pressed',true)};$('#rkchips').append(btn)}
+D.groups.forEach(g=>{const btn=document.createElement('button');btn.type='button';btn.innerHTML=`<i style="background:${g.col}"></i>${g.name}`;btn.setAttribute('aria-pressed',false);
+  btn.onclick=()=>{group(p=>p.g===g.id,g.name,g.id==='peak'?'세력을 가리지 않고 판 한가운데를 두른 벽들.':'테에서 이 빛깔 띠가 놓인 자리.');btn.setAttribute('aria-pressed',true)};$('#gchips').append(btn)});
+$('#callDang').onclick=()=>{const pan=$('#pan');pan.classList.add('on');setTimeout(()=>pan.classList.add('done'),2600);sfx('flip');setTimeout(()=>pan.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+
+/* ───────── 낡은 지도 ───────── */
+const map=$('#map');
+map.innerHTML=`<defs>
+<linearGradient id="mp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dcbb"/><stop offset=".5" stop-color="#efe3c6"/><stop offset="1" stop-color="#d8c69b"/></linearGradient>
+<radialGradient id="vig" cx="50%" cy="50%" r="70%"><stop offset=".55" stop-color="#5a3d1c" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".6"/></radialGradient>
+<radialGradient id="fogg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#17120d" stop-opacity=".97"/><stop offset=".55" stop-color="#1c1611" stop-opacity=".9"/><stop offset="1" stop-color="#1c1611" stop-opacity="0"/></radialGradient>
+<filter id="mrough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<filter id="mgrain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 -.2"/></filter>
+<filter id="stain"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .9 -.42"/></filter>
+<filter id="fogblur" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
+<pattern id="wave" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-7 13 0t13 0" fill="none" stroke="#3b5a6b" stroke-width="1" opacity=".55"/></pattern>
+<pattern id="ice" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M2 6l12 5 9-7M14 11l-3 12 14 4M25 27l7-9" fill="none" stroke="#5d7d8e" stroke-width=".9" opacity=".5"/></pattern>
+<clipPath id="sheet"><path id="sheetp" d=""/></clipPath>
+</defs>
+<path id="sheetbg" fill="url(#mp)"/>
+<g clip-path="url(#sheet)">
+ <rect width="600" height="900" filter="url(#stain)" opacity=".55"/><rect width="600" height="900" filter="url(#mgrain)" opacity=".8"/>
+ <g id="water"></g>
+ <g id="inkg" filter="url(#mrough)" fill="none" stroke="#211c17" stroke-linecap="round" stroke-linejoin="round"></g>
+ <g id="routes"></g><g id="home"></g><g id="places"></g>
+ <rect width="600" height="900" fill="url(#vig)" pointer-events="none"/>
+ <g id="deco" pointer-events="none"></g>
+</g>
+<path id="sheetedge" fill="none" stroke="#3a2a17" stroke-width="2.5" opacity=".7"/>`;
+// 종이 가장자리: 서쪽 아래 귀퉁이가 찢겨 나갔다
+(()=>{let d='M10 14';const P2=[];for(let x=10;x<=590;x+=20)P2.push([x,12+jit(4)]);for(let y=14;y<=886;y+=20)P2.push([590+jit(4),y]);for(let x=590;x>=150;x-=20)P2.push([x,888+jit(4)]);
+ // 찢긴 자리
+ [[150,888],[132,860],[140,838],[112,822],[118,796],[86,782],[92,756],[60,742],[66,716],[36,704],[40,680],[12,668]].forEach(([x,y])=>P2.push([x+jit(3),y+jit(3)]));
+ for(let y=660;y>=14;y-=20)P2.push([10+jit(4),y]);d='M'+P2.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+ $('#sheetp').setAttribute('d',d);$('#sheetbg').setAttribute('d',d);$('#sheetedge').setAttribute('d',d)})();
+const ink=$('#inkg'),water=$('#water');
+// 물: 동쪽 바다, 북쪽 언 바다
+S('path',{d:'M600 300C560 330 548 380 566 430C588 490 540 520 548 570C556 620 520 640 540 700C556 750 520 800 560 900L600 900Z',fill:'url(#wave)'},water);
+S('path',{d:'M600 300C560 330 548 380 566 430C588 490 540 520 548 570C556 620 520 640 540 700C556 750 520 800 560 900','stroke-width':2.4},ink);
+S('path',{d:'M0 150C80 128 150 160 230 140C300 122 360 150 430 132C500 114 560 140 600 128L600 0L0 0Z',fill:'url(#ice)'},water);
+S('path',{d:'M0 150C80 128 150 160 230 140C300 122 360 150 430 132C500 114 560 140 600 128','stroke-width':2,'stroke-dasharray':'14 5 3 5'},ink);
+// 강: 운하(하양성에서 북으로), 큰 강(서에서 동으로)
+const river=(d,w)=>{S('path',{d,stroke:'#3b5a6b','stroke-width':w+3,opacity:.25,fill:'none','stroke-linecap':'round'},water);S('path',{d,'stroke-width':1.3,opacity:.75,stroke:'#2d4857'},ink)};
+river('M40 600C110 590 150 640 220 626C262 618 280 652 312 650C380 646 420 600 470 612C510 620 530 600 548 590',5);
+river('M312 650C330 620 352 600 362 568C372 536 366 500 380 470C392 444 384 410 392 380',3.5);
+river('M150 420C190 440 220 480 262 500C300 516 340 522 368 520',2.5);
+river('M250 900C262 850 240 800 262 760C280 726 300 690 312 650',3);
+// 산: 붓으로 툭툭 친 봉우리
+function peak(x,y,s,o=1){const h=s*(1.25+rnd()*.5),l=s*(.8+rnd()*.3),r=s*(.8+rnd()*.3);
+  S('path',{d:`M${x-l} ${y}Q${x-l*.4} ${y-h*.55} ${x} ${y-h}Q${x+r*.35} ${y-h*.5} ${x+r} ${y}`,'stroke-width':1.2+s*.035,opacity:o},ink);
+  S('path',{d:`M${x} ${y-h}Q${x+r*.1} ${y-h*.45} ${x+r*.3} ${y-h*.1}M${x+r*.2} ${y-h*.62}L${x+r*.55} ${y-h*.2}`,'stroke-width':.8,opacity:.6*o},ink)}
+function range(x1,y1,x2,y2,n,s,w=10){for(let i=0;i<n;i++){const t=i/(n-1||1);peak(x1+(x2-x1)*t+jit(w),y1+(y2-y1)*t+jit(w),s*(.7+rnd()*.6))}}
+range(20,470,120,560,9,17,14);range(10,560,95,650,10,19,14);range(24,520,70,600,6,22,10); // 십만대산
+range(108,412,170,440,5,24,8);peak(138,436,34);                                          // 화산
+range(60,262,560,238,22,15,9);range(90,286,520,272,14,11,8);                              // 안문관의 산줄기
+range(196,536,246,548,4,13,6);                                                           // 숭산
+range(352,618,392,604,4,12,5);                                                           // 청운산
+range(150,786,250,800,6,14,10);range(60,810,130,836,5,15,9);                              // 남쪽 산
+range(420,700,500,760,5,11,12);range(440,360,520,420,5,12,14);range(170,330,260,356,5,10,10);
+// 안문관 성벽
+S('path',{d:'M232 262l14-3 0-7 10 0 0 7 16-2 0-7 10 0 0 7 16-1 0-7 10 0 0 7 16 1 0-7 10 0 0 8 14 2','stroke-width':1.6},ink);
+// 설원의 점, 숲의 점
+for(let i=0;i<70;i++)S('circle',{cx:40+rnd()*520,cy:160+rnd()*70,r:.8+rnd()*.9,fill:'#211c17',stroke:'none',opacity:.35},ink);
+for(let i=0;i<46;i++){const x=180+rnd()*300,y=690+rnd()*170;S('path',{d:`M${x} ${y}q3-7 6 0`,'stroke-width':.9,opacity:.45},ink)}
+// 길 없는 곳에 적힌 작은 글씨
+const deco=$('#deco');
+const vt=(x,y,s,txt,fill,fs)=>{const t=S('text',{x,y,'font-family':'Yuji Boku,serif','font-size':fs||15,fill:fill||'#3a2a17',opacity:.6,'writing-mode':'vertical-rl','letter-spacing':s},deco);t.textContent=txt;return t};
+S('rect',{x:30,y:34,width:34,height:138,fill:'#b43a2b',opacity:.92},deco);vt(47,44,6,'江湖輿圖','#efe5cf',22).setAttribute('opacity',1);
+vt(576,640,10,'東海');vt(300,36,12,'北海','#3d5868');
+// 방위 표
+(()=>{const g=S('g',{transform:'translate(520 820)',opacity:.75},deco);S('circle',{r:30,fill:'none',stroke:'#3a2a17','stroke-width':1},g);S('circle',{r:22,fill:'none',stroke:'#3a2a17','stroke-width':.6,'stroke-dasharray':'2 4'},g);
+ S('path',{d:'M0-40L6 0 0 40-6 0Z',fill:'#b43a2b'},g);S('path',{d:'M-34 0L0-5 34 0 0 5Z',fill:'#3a2a17',opacity:.7},g);const t=S('text',{y:-45,'text-anchor':'middle','font-family':'Yuji Boku,serif','font-size':17,fill:'#3a2a17'},g);t.textContent='北'})();
+// 하양성(처음부터 보인다)
+const HOME=[312,650],home=$('#home');
+S('path',{d:`M${HOME[0]-13} ${HOME[1]-9}h26v18h-26zM${HOME[0]-13} ${HOME[1]-9}l4-6h18l4 6`,fill:'#efe3c6',stroke:'#211c17','stroke-width':1.8},home);
+S('circle',{cx:HOME[0],cy:HOME[1],r:4.5,fill:'#b43a2b'},home);
+const ht=S('text',{x:HOME[0]-20,y:HOME[1]+34,class:'nm',style:'font:400 32px "Nanum Brush Script",cursive;fill:#7b2f22;paint-order:stroke;stroke:rgba(239,229,207,.9);stroke-width:5px'},home);ht.textContent='하양성';
+const ct=S('text',{x:400,y:602,style:'font:400 21px "Nanum Brush Script",cursive;fill:#211c17;paint-order:stroke;stroke:rgba(239,229,207,.9);stroke-width:4px'},home);ct.textContent='청운산';
+const ut=S('text',{x:286,y:716,style:'font:500 11px "Noto Sans KR",sans-serif;fill:#6b3a2c;paint-order:stroke;stroke:rgba(239,229,207,.9);stroke-width:3px'},home);ut.textContent='운하촌 · 대회가 열리는 곳';
+// 먹에 가린 아홉 곳
+const PL=[
+ {id:'bukjin',n:'북진 나루',d:'강을 따라 사흘',x:368,y:556,f:46,lx:-14,ly:4,an:'end',t:'북으로 가는 뱃길이 끝나는 곳. 늙은 사공들이 무언가를 기억한다.'},
+ {id:'cheonjung',n:'천중성 · 본맹',d:'북으로 닷새',x:338,y:462,f:58,lx:16,ly:-4,t:'큰 강을 건너면 나오는 중원의 한가운데. 무림맹의 본맹과 장로원이 있다.'},
+ {id:'sung',n:'숭산 · 소림',d:'천중성에서 하루',x:222,y:520,f:50,lx:-18,ly:-26,an:'end',t:'문을 닫는 것이 버릇인 절. 방장은 떠돌고, 절의 일은 사제들이 본다.'},
+ {id:'haedang',n:'해당포',d:'동쪽으로 엿새',x:500,y:612,f:52,lx:-16,ly:38,an:'end',t:'소금 굽는 작은 포구.'},
+ {id:'hwasan',n:'화산',d:'서북으로 열흘',x:140,y:400,f:70,lx:22,ly:-34,t:'매화가 사철 피는 깎아지른 산. 아랫마을은 스무 해 전에 불탔다가 다시 재건됐다.'},
+ {id:'south',n:'남궁 · 무당 · 당가',d:'저마다 열흘에서 한 달',x:300,y:812,f:92,lx:0,ly:44,an:'middle',t:'남궁세가, 무당산, 사천당가. 이름과 사람으로만 닿는다. 가면 그 집안의 일이 열린다.'},
+ {id:'anmun',n:'안문관과 설원',d:'북으로 스무 날',x:300,y:252,f:100,lx:0,ly:-34,an:'middle',t:'중원의 끝 관문. 그 밖은 길잡이 없이는 길을 잃는 눈벌판.'},
+ {id:'bukhae',n:'북해빙궁',d:'북으로 한 달',x:330,y:84,f:120,lx:22,ly:6,t:'얼어붙은 바다 위 섬에 선 얼음 궁.'},
+ {id:'cheonma',n:'십만대산 · 천마궁',d:'서쪽으로 두 달',x:64,y:560,f:118,lx:-40,ly:68,t:'천마신교의 본산. 살아 돌아온 중원 사람이 드물다. 지도는 이 산줄기에서 찢겨 있다.'}];
+const HAN=['零','一','二','三','四','五','六','七','八','九'];let opened=0;
+[...PL].sort((a,b)=>b.f-a.f).forEach(p=>{
+  const mx=(HOME[0]+p.x)/2,my=(HOME[1]+p.y)/2,dx=p.x-HOME[0],dy=p.y-HOME[1],bend=.14;
+  p.route=S('path',{class:'route',d:`M${HOME[0]} ${HOME[1]}Q${mx-dy*bend} ${my+dx*bend} ${p.x} ${p.y}`},$('#routes'));
+  const g=S('g',{class:'pl','data-id':p.id,tabindex:0,role:'button','aria-label':'먹에 가린 곳'},$('#places'));
+  const lab=S('g',{class:'lab'},g);
+  if(p.id==='bukhae')S('path',{d:`M${p.x-12} ${p.y+4}l4-18 5 10 4-16 5 14 5-9 3 19z`,fill:'#dfeaf0',stroke:'#211c17','stroke-width':1.4},lab);
+  else if(p.id==='cheonma')S('path',{d:`M${p.x-11} ${p.y+6}v-14l11-9 11 9v14zM${p.x-16} ${p.y-8}l16-12 16 12`,fill:'#2a1512',stroke:'#211c17','stroke-width':1.4},lab);
+  S('circle',{cx:p.x,cy:p.y,r:6.5,fill:'#efe3c6',stroke:'#211c17','stroke-width':2.2,class:'dot'},lab);S('circle',{cx:p.x,cy:p.y,r:2.4,fill:'#211c17'},lab);
+  const an=p.an||'start',t=S('text',{x:p.x+p.lx,y:p.y+p.ly,class:'nm','text-anchor':an},lab);t.textContent=p.n;
+  const t2=S('text',{x:p.x+p.lx,y:p.y+p.ly+17,class:'dy','text-anchor':an},lab);t2.textContent=p.d;
+  const fog=S('g',{class:'fog',filter:'url(#fogblur)'},g);
+  for(let i=0;i<4;i++)S('ellipse',{cx:p.x+jit(p.f*.35),cy:p.y+jit(p.f*.3),rx:p.f*(.75+rnd()*.4),ry:p.f*(.6+rnd()*.35),fill:'url(#fogg)'},fog);
+  const s=S('g',{class:'sl'},g);S('rect',{x:p.x-15,y:p.y-15,width:30,height:30,fill:'#b43a2b',rx:2,transform:`rotate(${jit(8).toFixed(1)} ${p.x} ${p.y})`},s);
+  const st=S('text',{x:p.x,y:p.y+8,'text-anchor':'middle','font-family':'Yuji Boku,serif','font-size':21,fill:'#efe5cf'},s);st.textContent='封';
+  S('circle',{cx:p.x,cy:p.y,r:34,fill:'transparent'},g);
+  const open=()=>{document.querySelectorAll('.pl').forEach(x=>x.classList.remove('cur'));g.classList.add('cur');
+    if(!g.classList.contains('open')){g.classList.add('open');p.route.classList.add('on');opened++;$('#cnt').textContent=HAN[opened];sfx('stamp');g.setAttribute('aria-label',p.n);if(opened===PL.length)$('#torn').classList.add('on')}else sfx('flip');
+    $('#mapslip').innerHTML=`<small>${p.d}</small><b>${p.n}</b><p>${p.t}</p>`};
+  g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
+$('#unfold').onclick=()=>{$('#mapbox').classList.add('on');sfx('flip');setTimeout(()=>$('#mapbox').scrollIntoView({behavior:'smooth',block:'start'}),80)};
+
+})();
+
+{const book=$('#book'),led=$('#prior');
+ $('#peek').onclick=()=>{if(book.className.match(/turn|back/))return;sfx('flip');led.style.minHeight=$('#ledger').offsetHeight+'px';if(still){book.classList.add('back');return}book.classList.add('turn');led.addEventListener('animationend',()=>{book.classList.remove('turn');book.classList.add('back')},{once:true})};
+ $('#unpeek').onclick=()=>{if(!book.classList.contains('back'))return;sfx('flip');book.classList.remove('back');if(still)return;book.classList.add('unturn');led.addEventListener('animationend',()=>book.classList.remove('unturn'),{once:true})};
+ document.querySelectorAll('#prior .pr').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o;sfx('flip')});}
+
+function enter(id){
+  IDS.forEach(x=>{const el=$('#'+x);el.classList.toggle('on',x===id);el.classList.remove('push')});
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  mode=id==='ipmun'?'snow':(id==='gongmun'||id==='myeongbu')?'none':'petal';
+  cur=id;scrollTo(0,0);nav.classList.remove('solid');
+  if(id==='juk')requestAnimationFrame(railFit);
+  if(id!=='seochal'&&env.getAttribute('aria-expanded')==='true'){env.setAttribute('aria-expanded',false);letter.classList.remove('open');env.querySelector('.cue').textContent='서찰을 펴 본다'}
+  mood(id==='seochal');document.querySelectorAll('.onward').forEach(b=>{b.getAnimations().forEach(a=>{if(!(a instanceof CSSAnimation))a.cancel()});b.classList.remove('gone')});
+  const rv=[...$('#'+id).querySelectorAll('.rv')];rv.forEach(e=>{e.classList.remove('in');e.style.transitionDelay=''});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>rv.forEach((e,i)=>{e.style.transitionDelay=Math.min(i,7)*110+'ms';e.classList.add('in')})));
+  clearTimeout(enter.t);enter.t=setTimeout(()=>rv.forEach(e=>{e.style.transitionDelay=''}),1900);
+  try{if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id)}catch(e){}
+}
+// 먹물: 누른 자리에서 팍 튀고, 번져서 화면을 덮는다. 짙은 먹 둘레로 묽은 먹이 먼저 스민다
+const ink=$('#ink'),ictx=ink.getContext('2d');
+function inkSpread(x0,y0){return new Promise(res=>{
+  let done=false;const fin=()=>{if(!done){done=true;res()}};
+  const W=ink.width=innerWidth,H=ink.height=innerHeight,R=Math.hypot(Math.max(x0,W-x0),Math.max(y0,H-y0))*1.1;
+  const C='11,14,19';
+  // 짙은 팔, 묽은 팔, 더 멀리 나간 아주 묽은 얼룩, 튄 방울
+  const arms=Array.from({length:30},(_,i)=>({a:i/30*6.283+Math.random()*.3,s:.55+Math.random()*.7,r:.1+Math.random()*.15,o:1}));
+  const wash=Array.from({length:26},()=>({a:Math.random()*6.283,s:.95+Math.random()*.75,r:.12+Math.random()*.2,o:.12+Math.random()*.3}));
+  const drops=Array.from({length:70},()=>({a:Math.random()*6.283,d:.15+Math.random()*1.15,r:2+Math.random()*14,o:.25+Math.random()*.75}));
+  const blot=(x,y,r,o,soft)=>{if(!(r>0.5))return;const g=ictx.createRadialGradient(x,y,r*soft,x,y,r);g.addColorStop(0,`rgba(${C},${o})`);g.addColorStop(.6,`rgba(${C},${o*.55})`);g.addColorStop(1,`rgba(${C},0)`);ictx.fillStyle=g;ictx.beginPath();ictx.arc(x,y,r,0,6.283);ictx.fill()};
+  ink.style.transition='none';ink.style.opacity=1;const t0=performance.now(),BURST=240,ALL=1700;
+  setTimeout(()=>{try{ictx.fillStyle=`rgb(${C})`;ictx.fillRect(0,0,W,H)}catch(e){}fin()},ALL+500);
+  function f(t){if(done)return;const e=Math.max(0,t-t0);
+    // 처음엔 팍, 그다음엔 종이에 스미듯 느리게
+    const p=e<BURST?.28*(1-Math.pow(1-e/BURST,3)):.28+.72*Math.pow(Math.min(1,(e-BURST)/(ALL-BURST)),1.5);
+    ictx.clearRect(0,0,W,H);
+    for(const a of wash){const d=R*p*(.8+a.s*.55);blot(x0+Math.cos(a.a)*d,y0+Math.sin(a.a)*d,R*a.r*(.3+p*1.1),a.o,.15)}
+    blot(x0,y0,R*p*1.28,.4,.55);
+    for(const a of arms){const d=R*p*(.7+a.s*.5);blot(x0+Math.cos(a.a)*d,y0+Math.sin(a.a)*d,R*a.r*(.25+p),a.o,.55)}
+    blot(x0,y0,R*p*1.06,1,.8);
+    for(const d of drops){const k=p*1.5-d.d;if(k>0)blot(x0+Math.cos(d.a)*R*d.d,y0+Math.sin(d.a)*R*d.d,d.r*Math.min(1,k*6),d.o,.3)}
+    if(e<ALL)requestAnimationFrame(f);else{ictx.fillStyle=`rgb(${C})`;ictx.fillRect(0,0,W,H);fin()}}
+  requestAnimationFrame(f)})}
+async function go(id,o={}){
+  if(busy||id===cur||!IDS.includes(id))return;busy=true;const veil=$('#veil');
+  try{
+    if(o.sfx&&!o.ink)sfx(o.sfx);
+    if(o.door&&!still){$('#mun').classList.add('push');await wait(620)}
+    if(o.fade&&!still){const f=o.fade,op=getComputedStyle(f).opacity;f.classList.add('gone');f.animate([{opacity:op,filter:'blur(0px)',letterSpacing:'0em'},{opacity:0,filter:'blur(12px)',letterSpacing:'.24em'}],{duration:o.ink?900:1300,easing:'ease-in-out',fill:'forwards'});await wait(o.ink?700:1350)}
+    if(o.ink&&!still){
+      if(o.sfx)sfx(o.sfx);await inkSpread(o.ink.x,o.ink.y);enter(id);await wait(420);
+      ink.style.transition='opacity 1.5s ease';ink.style.opacity=0;await wait(500);return}
+    veil.style.transitionDuration=(o.slow?1100:520)+'ms';veil.classList.add('on');await wait(o.slow?1250:600);
+    enter(id);await wait(o.slow?500:160);
+    veil.style.transitionDuration=(o.slow?1600:850)+'ms';veil.classList.remove('on');await wait(300);
+  }catch(e){try{enter(id)}catch(_){}$('#veil').classList.remove('on');ink.style.opacity=0}
+  finally{busy=false}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(a){const id=a.getAttribute('href').slice(1);if(IDS.includes(id)){e.preventDefault();go(id)}return}
+  const b=e.target.closest('[data-go]');if(b){const r=b.getBoundingClientRect();go(b.dataset.go,{sfx:b.dataset.sfx,slow:!!b.dataset.slow,fade:b.dataset.fade?b:null,ink:b.dataset.ink?{x:r.left+r.width/2,y:r.top+r.height/2}:null})}
+});
+$('#bang').onclick=()=>go('juk',{sfx:'door',door:true});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+enter(IDS.includes(location.hash.slice(1))?location.hash.slice(1):'mun');
+
+// 명부에 이름 적기: 올리면 도장이 찍히고 맹의 공문이 날아든다
+const nm=$('#myname'),memo=$('#mymemo'),last=$('#last'),ledger=$('#ledger'),hint=$('#hint');
+function named(v){memo.textContent=v?'오늘 들어옴':'빈 칸';last.textContent=v?`${v}, 밥은 먹고 가.`:'문도 구함. 밥은 줌.'}
+try{const v=localStorage.getItem('cheongun-name')||'';nm.value=v;named(v)}catch(e){}
+nm.addEventListener('input',()=>{const v=nm.value.trim();named(v);hint.textContent='';ledger.classList.remove('stamped');try{localStorage.setItem('cheongun-name',v)}catch(e){}});
+ledger.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+  if(!nm.value.trim()){hint.textContent='이름을 먼저 적는다.';nm.focus();return}
+  ledger.classList.remove('stamped');void ledger.offsetWidth;ledger.classList.add('stamped');setTimeout(()=>sfx('stamp'),150);
+  await wait(950);go('gongmun')});
+$('#skip').onclick=()=>go('gongmun');
+
+// 지는 꽃잎과 눈 (그리기 고리는 늘 하나만 돈다. 다른 창에 다녀와도 빨라지지 않는다)
+(()=>{const c=$('#fall');if(!c||still)return;const x=c.getContext('2d');let W,H,ps=[],raf=0,last=0;
+ const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
+ const N=Math.min(46,Math.round(innerWidth/30));for(let i=0;i<N;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*4,v:.3+Math.random()*.7,a:Math.random()*6.28,w:.004+Math.random()*.01});
+ function tick(t){raf=0;const k=Math.min(2.5,last?(t-last)/16.7:1);last=t;x.clearRect(0,0,W,H);
+  if(mode!=='none'){for(const p of ps){p.a+=p.w*k;p.y+=p.v*(mode==='snow'?1.5:1)*k;p.x+=(Math.sin(p.a)*.7+(mode==='snow'?.15:.35))*k;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}if(p.x>W+10)p.x=-10;
+   x.save();x.translate(p.x,p.y);if(mode==='snow'){x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(0,0,p.r*.55,0,6.28);x.fill()}else{x.rotate(p.a*2);x.fillStyle='rgba(214,190,235,.55)';x.beginPath();x.ellipse(0,0,p.r*1.3,p.r*.6,0,0,6.28);x.fill()}x.restore()}}
+  start()}
+ function start(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=0}else start()});
+ start()})();
+</script>
+</body>
+</html>
